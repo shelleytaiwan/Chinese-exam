@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VCE 中文考古題測驗 · CSL 第二語言</title>
+<style>
+:root{
+--ink:#1f2937;--muted:#6b7280;--line:#d6d3cd;--accent:#9a4a1c;--accent2:#f3e8dc;
+--bg:#f6f2eb;--card:#fff;--soft:#fbf8f3;--key:#c2410c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"PingFang TC","PingFang SC","Noto Sans TC","Noto Sans SC","Microsoft JhengHei",sans-serif;
+line-height:1.75}
+a{color:var(--accent)}
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);
+padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.brand h1{margin:0;font-size:1.35rem;line-height:1.3}
+.brand .sub{color:var(--muted);font-size:.85rem}
+.topright{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;
+padding:6px 14px;font-size:.95rem;cursor:pointer;font-family:inherit}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:var(--soft);padding:6px 14px;cursor:pointer;font-family:inherit;font-size:.95rem;color:var(--ink)}
+.seg button.on{background:var(--accent);color:#fff;font-weight:700}
+.main{max-width:1200px;margin:0 auto;padding:18px;display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+.side{position:sticky;top:86px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.side h3{margin:2px 0 10px;font-size:1rem;color:var(--accent)}
+.item{display:block;width:100%;text-align:left;border:1px solid var(--line);border-left:4px solid var(--accent);
+background:var(--soft);border-radius:8px;padding:10px 12px;margin:0 0 10px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.item .y{font-size:1.15rem;font-weight:700}
+.item .m{color:var(--muted);font-size:.85rem}
+.item.on{outline:2px solid var(--accent);background:var(--accent2)}
+.side .note{color:var(--muted);font-size:.8rem;line-height:1.6}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;min-width:0}
+.phead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;
+border-bottom:2px solid var(--accent);padding-bottom:12px;margin-bottom:14px}
+.phead h2{margin:0 0 8px;font-size:1.4rem;line-height:1.35}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--accent2);color:var(--accent);border-radius:999px;padding:2px 11px;font-size:.85rem;font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;
+padding:7px 14px;font-size:.92rem;cursor:pointer;font-family:inherit;text-decoration:none;line-height:1.4}
+.btn.g{background:#fff;color:var(--accent)}
+.btn.on{background:#7c2d12;border-color:#7c2d12;color:#fff}
+.teacherbar{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:8px;padding:9px 13px;margin:0 0 14px;font-size:.92rem}
+.qs{font-size:var(--fs,1rem)}
+.qs p,.qs li{overflow-wrap:break-word}
+.q{overflow-x:auto}
+section.blk{margin:0 0 26px}
+section.blk>h3{font-size:1.12em;margin:0 0 6px;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:4px}
+section.blk>h3 .sm{color:var(--muted);font-size:.82em;font-weight:600}
+.instr{color:var(--muted);font-size:.92em;margin:6px 0 12px}
+.textcard{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 14px}
+.textcard h4{margin:0 0 8px;font-size:1em}
+.textcard p{margin:0 0 10px;overflow-wrap:break-word}
+.gloss{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gloss span{background:var(--accent2);border-radius:6px;padding:1px 9px;font-size:.85em;color:var(--accent)}
+.audiobox{background:#fff;border:1px dashed var(--accent);border-radius:10px;padding:12px 16px;margin:8px 0}
+.audiobox audio{width:100%;max-width:560px;display:block;margin:6px 0}
+.audiobox .hint{color:var(--muted);font-size:.88em}
+figure.stim{margin:10px 0;text-align:center}
+figure.stim img{max-width:100%;max-height:480px;border:1px solid var(--line);border-radius:8px}
+figure.stim figcaption{color:var(--muted);font-size:.85em;margin-top:4px}
+.imagenote{background:var(--accent2);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:.92em}
+.q{margin:0 0 18px;padding:0 0 4px}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 4px}
+.qhead .ql{font-weight:700}
+.qchip{background:var(--soft);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:0 10px;font-size:.82em}
+.q .qtext{margin:2px 0}
+.q .qen{margin:2px 0;color:var(--muted);font-size:.94em}
+.q .meta{color:var(--muted);font-size:.88em;margin:2px 0}
+.q table{border-collapse:collapse;margin:8px 0}
+.q th,.q td{border:1px solid var(--line);padding:4px 14px;text-align:left}
+.answer{border-left:4px solid var(--key);background:#fff7ed;border-radius:0 8px 8px 0;padding:10px 16px;margin:10px 0 4px;color:var(--key)}
+.answer h5{margin:0 0 6px;font-size:.95em}
+.answer ul{margin:0;padding-left:1.3em}
+.answer p{margin:6px 0}
+.answer .src{font-size:.82em;opacity:.85}
+.criteria{border-left:4px solid var(--key);background:#fff7ed;border-radius:0 8px 8px 0;padding:10px 16px;margin:12px 0;color:var(--key);font-size:.94em}
+.criteria h5{margin:0 0 6px}
+.criteria ul{margin:0;padding-left:1.3em}
+.foot{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;color:var(--muted);font-size:.88rem}
+.foot .links{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0}
+.copyright{text-align:center;margin-top:18px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media (max-width:900px){
+.main{grid-template-columns:1fr;padding:12px}
+.side{position:static}
+.side .list{display:flex;gap:10px;overflow-x:auto;padding-bottom:2px}
+.item{flex:0 0 auto;width:auto;min-width:128px;margin:0}
+.panel{padding:16px 14px}
+.top{position:static}
+}
+@media print{
+.top,.side,.tools{display:none}
+body{background:#fff}
+.main{display:block;padding:0}
+.panel{border:0}
+}
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<div class="main">
+<aside class="side" id="side"></aside>
+<section class="panel" id="panel"></section>
+</div>
+<script src="assets/audio-csl-csl-2023-text1-mp3.js"></script>
+<script src="assets/audio-csl-csl-2023-text2-mp3.js"></script>
+<script src="assets/audio-csl-csl-2023-text3b-mp3.js"></script>
+<script src="assets/audio-csl-csl-2024-text1-mp3.js"></script>
+<script src="assets/audio-csl-csl-2024-text2-mp3.js"></script>
+<script src="assets/audio-csl-csl-2024-text3b-mp3.js"></script>
+<script src="assets/audio-csl-csl-2025-text1-mp3.js"></script>
+<script src="assets/audio-csl-csl-2025-text2-mp3.js"></script>
+<script src="assets/audio-csl-csl-2025-text3b-mp3.js"></script>
+<script src="assets/images-csl-2023-text3a-jpg.js"></script>
+<script src="assets/images-csl-2024-text4-jpg.js"></script>
+<script src="assets/images-csl-2025-q8-jpg.js"></script>
+<script src="assets/pdf-csl-2023-answers-simp-pdf.js"></script>
+<script src="assets/pdf-csl-2023-answers-trad-pdf.js"></script>
+<script src="assets/pdf-csl-2024-answers-simp-pdf.js"></script>
+<script src="assets/pdf-csl-2024-answers-trad-pdf.js"></script>
+<script src="assets/pdf-csl-2025-answers-simp-pdf.js"></script>
+<script src="assets/pdf-csl-2025-answers-trad-pdf.js"></script>
+<script>
+function asset(p){return (window.VCE_ASSETS||{})[p]||p;}
+"use strict";
+const TRACK = "csl";
+/* 本級別試卷陣列：日後加新年份，在此陣列加一筆（build_deliver.py 由 data/csl.json 生成） */
+const DATA = [{"track":"csl","year":"2025","exam_date":"Wednesday 19 November 2025","total_marks":75,"sections":[{"title":"Section 1 – Part A: Listening and responding in English","marks":10,"instructions":"You will hear one text. The text will be played twice. There will be a short break between the first and second playings of the text. You may make notes at any time. Listen carefully to the text and then answer the questions in ENGLISH. All responses must be based on the text. Responses in the wrong language will not receive credit.","texts":[{"label":"Text 1","body_trad":null,"body_simp":null,"listening":true,"audio":"audio/csl/csl-2025-text1.mp3"}],"questions":[{"label":"Question 1a","marks":3,"answer_lang":"en","text_en":"Identify Anna’s dilemma and her proposed solution.","text_trad":null,"text_simp":null,"answer":{"points":["Anna was going to pick up Liu Jian at the airport tomorrow.","Now she needs to go to an important competition.","She wanted David to pick up Liu Jian."],"notes":"Include the specific detail ‘airport’ and the change of plan."}},{"label":"Question 1b","marks":3,"answer_lang":"en","text_en":"Describe Liu Jian’s personality and preferences.","text_trad":null,"text_simp":null,"answer":{"points":["Liu Jian likes to tell jokes.","He always wears red clothes.","He buys local items wherever he goes."],"notes":"‘Tall, neither fat nor skinny’ is not relevant; include ‘wherever’."}},{"label":"Question 1c","marks":4,"answer_lang":"en","text_en":"Outline the new arrangements for the next day.","text_trad":null,"text_simp":null,"answer":{"points":["David will pick up Liu Jian at 10.45 am.","He is going to get Liu Jian an Australian mobile number after he picks him up.","He will then take Liu Jian to the stores in the CBD for a walk.","Anna will treat them to a meal at lunch time."],"notes":"三刻 = 45 minutes (not ‘three minutes’); the meal is at lunchtime, not in the afternoon."}}]},{"title":"Section 1 – Part B: Listening and responding in Chinese","marks":10,"instructions":"You will hear one text. The text will be played twice. There will be a short break between the first and second playings of the text. You may make notes at any time. Listen carefully to the text and then answer the questions in complete sentences in CHINESE. All responses must be based on the text. Responses in the wrong language will not receive credit.","texts":[{"label":"Text 2","body_trad":null,"body_simp":null,"listening":true,"gloss":["具/具 jù","演/演 yǎn","念/念 niàn"],"audio":"audio/csl/csl-2025-text2.mp3"}],"questions":[{"label":"Question 2a","marks":3,"answer_lang":"zh","text_en":"What will Master Lin do at the event?","text_trad":"林大師在活動中會做甚麼？","text_simp":"林大师在活动中会做什么？","answer":{"points":["林大师会教大家用各种茶具 (teach everyone to use various tea sets)","表演难得一见的功夫茶 (perform a rarely seen Kung Fu tea demonstration)","跟大家玩试茶小游戏 (play a mini tea-tasting game)"],"notes":"Do not omit 各种; answer in full sentences, not dot points."}},{"label":"Question 2b","marks":4,"answer_lang":"zh","text_en":"How should the students prepare for the event?","text_trad":"學生們應該如何準備這次活動？","text_simp":"学生们应该如何准备这次活动？","answer":{"points":["同学们应该上工作室的网站看一个茶文化的短片 (watch a short video on tea culture on the studio's website)","看一下以前学过的，有关中国茶的课文 (review the tea-related text they have learnt before)","准备几个问题问林大师 (prepare several questions to ask Master Lin)","带上自己的茶杯 (bring their own teacup)"]}},{"label":"Question 2c","marks":3,"answer_lang":"zh","text_en":"What does Ms Zhang hope to achieve through this event?","text_trad":"張小姐希望通過這次活動達到甚麼目的？","text_simp":"张小姐希望通过这次活动达到什么目的？","answer":{"points":["张小姐希望学生们可以愉快地学到很多跟茶有关的知识 (the students can enjoy learning a lot about tea)","这次活动培养每个人的绿色生活理念 (the event will cultivate everyone's concept of a sustainable lifestyle)","这次活动如果成功，(工作室)会来学校办其他的文化活动 (if the event is successful, (the studio) will come to school to organise other cultural activities)"],"notes":"理念 (lǐ niàn, concept) ≠ 里面 (lǐ miàn, inside); do not omit 愉快 / 很多."}}]},{"title":"Section 2 – Part A: Reading, listening and responding in English","marks":20,"instructions":"You have five minutes to read Text 3A. At the end of the five minutes, Text 3B, a listening text, will be played. The text will be played twice. There will be a short break between the first and second playings of the text. You may make notes at any time. Answer the questions in ENGLISH. Questions may relate to either Text 3A or Text 3B, or to both texts. All responses must be based on the texts. Responses in the wrong language will not receive credit.","texts":[{"label":"Text 3A","body_trad":"大豐香水公司的發展史\n王林\n大豐香水是一家知名的公司,它去年迎來了第三代接班人樂樂。多年來,大豐香水從一家小店到大公司經歷了不少變化。\n五十多年前,樂樂的奶奶開了大豐香水店。奶奶從小就喜歡鮮花的香味,十幾歲時不遠萬里到法國的一所大學學習化學,學會了怎樣做出不同香氣的香水。剛開店時,很多親朋好友都不認同她,覺得她不會成功的。但是,樂樂的奶奶不以為然,她相信香水能給人們帶來快樂。她不怕累,一年到頭只休息幾天。在她的努力下,大豐香水店的生意十分紅火。\n一九九八年,樂樂爸爸接手了大豐。那時很多人也開起了香水店,所以大豐的生意大不如前了。不過,樂樂的爸爸很有商業頭腦,他用廣告打開了男用香水市場。大豐香水因此成為了男女老少都喜愛的香水。\n如今,樂樂讓大豐香水這個老字號走出國門。在澳大利亞一些重要的城市,人們也能買到大豐香水。","body_simp":"大丰香水公司的发展史\n王林\n大丰香水是一家知名的公司,它去年迎来了第三代接班人乐乐。多年来,大丰香水从一家小店到大公司经历了不少变化。\n五十多年前,乐乐的奶奶开了大丰香水店。奶奶从小就喜欢鲜花的香味,十几岁时不远万里到法国的一所大学学习化学,学会了怎样做出不同香气的香水。刚开店时,很多亲朋好友都不认同她,觉得她不会成功的。但是,乐乐的奶奶不以为然,她相信香水能给人们带来快乐。她不怕累,一年到头只休息几天。在她的努力下,大丰香水店的生意十分红火。\n一九九八年,乐乐爸爸接手了大丰。那时很多人也开起了香水店,所以大丰的生意大不如前了。不过,乐乐的爸爸很有商业头脑,他用广告打开了男用香水市场。大丰香水因此成为了男女老少都喜爱的香水。\n如今,乐乐让大丰香水这个老字号走出国门。在澳大利亚一些重要的城市,人们也能买到大丰香水。","listening":false,"gloss":["代 dài","Listening text (Text 3B): 播客 bō kè","Listening text (Text 3B): 通过/通過 tōng guò"]},{"label":"Text 3B","body_trad":null,"body_simp":null,"listening":true,"audio":"audio/csl/csl-2025-text3b.mp3"}],"questions":[{"label":"Question 3a","marks":2,"answer_lang":"en","text_en":"Outline the changes to Dafeng’s leadership since the opening of the business.","text_trad":null,"text_simp":null,"answer":{"points":["In 1998, Lele’s father took over Dafeng.","Lele became the third-generation leader of Dafeng last year."],"notes":"Include the specific date 1998."}},{"label":"Question 3b","marks":4,"answer_lang":"en","text_en":"Identify the challenges faced by the first two leaders of Dafeng and the leaders’ respective responses to them.","text_trad":null,"text_simp":null,"answer":{"points":["When Lele’s grandma established the perfume shop, close friends disagreed with her and thought that she would not succeed.","Grandma dismissed their ideas (不以为然) and believed that perfume can bring people happiness.","The business declined significantly (大不如前) when Lele’s father took over.","Lele’s father used advertising to open the male perfume market/business."]}},{"label":"Question 3c","marks":3,"answer_lang":"en","text_en":"What are the major contributions each leader has made to Dafeng since the opening of the business?","text_trad":null,"text_simp":null,"answer":{"points":["Lele’s grandma made Dafeng a very thriving business.","Lele’s father made Dafeng a perfume loved by all genders and ages.","Lele made Dafeng go global."],"notes":"Zhao Yuan (listening text) is not a Dafeng leader; do not include him here."}},{"label":"Question 3d","marks":5,"answer_lang":"en","text_en":"Summarise Zhao Yuan’s career achievements.","text_trad":null,"text_simp":null,"answer":{"points":["Gave Dafeng perfume a cultural atmosphere. / Drew life stories for Dafeng. / Advertisement for Dafeng made him a little famous.","Many universities invited him to give lessons (上课 = to give lessons here, not to study).","In 2001 he became the Painter of the Year in China (中国年度画家).","Many people have bought his paintings since then.","He will hold his personal art exhibition (future tense)."]}},{"label":"Question 3e","marks":6,"answer_lang":"en","text_en":"Identify two elements of success that Dafeng’s founder and Zhao Yuan have in common. Provide evidence from both texts to support your answer.","text_trad":null,"text_simp":null,"answer":{"points":["Element of success 1: Professional training — Lele’s grandma travelled thousands of miles to a university in France to study chemistry, and learned how to make different perfumes (Text 3A); Zhao Yuan went to an art academy in a big city to learn how to paint for more than seven years (Text 3B).","Element of success 2: Hard working — Lele’s grandma was not afraid of getting tired; she only rested for a few days in a year (Text 3A); Zhao Yuan practises painting at least 10 hours a day / needs to practise quite a few times for every painting (Text 3B)."],"notes":"The founder is Lele’s grandmother. Evidence must come from both texts; do not repeat the same information across parts."}}]},{"title":"Section 2 – Part B: Reading and responding in Chinese","marks":15,"instructions":"Read the text and then answer the question in approximately 150 characters in CHINESE. Your response must be based on the text. Answer the question in complete sentences in CHINESE. Responses in the wrong language will not receive credit.","texts":[{"label":"Text 4","body_trad":"來西安大學吧！\n你想感受中國大學的校園生活嗎？你想來中國的古城看看嗎？西安大學歡迎各國的學生來我們學校學習！\n你可以：\n✓ 和中國本地學生一起上課\n✓ 一週只上三天課\n✓ 住在學生樓，而且是三人間\n✓ 自己做飯或者去大學食堂吃飯\n時間：明年一月到七月\n費用：學費免費，生活費自理\n這次機會只有一百個名額，心動不如行動。\n我們西安大學見！","body_simp":"来西安大学吧！\n你想感受中国大学的校园生活吗？你想来中国的古城看看吗？西安大学欢迎各国的学生来我们学校学习！\n你可以：\n✓ 和中国本地学生一起上课\n✓ 一周只上三天课\n✓ 住在学生楼，而且是三人间\n✓ 自己做饭或者去大学食堂吃饭\n时间：明年一月到七月\n费用：学费免费，生活费自理\n这次机会只有一百个名额，心动不如行动。\n我们西安大学见！","listening":false,"gloss":["食堂 shí táng","名额/名額 míng é"]}],"questions":[{"label":"Question 4","marks":15,"answer_lang":"zh","text_en":"You have been given the leaflet above. Taking into consideration your personal circumstances, write a journal entry to describe your thoughts on this opportunity.","text_trad":"你收到了上面這張宣傳單。結合你的個人情況，寫一篇日記，描述你對這一機會的想法。","text_simp":"你收到了上面这张宣传单。结合你的个人情况，写一篇日记，描述你对这一机会的想法。","answer":{"points":["Text type: journal entry; kind of writing: personal; audience: oneself. Approximately 150 characters; assessed holistically (content and language not marked separately).","Incorporate personal circumstances aligned with your choice to participate or not, plus five or more relevant points from the text: 去中国古城看看 (visit an ancient city in China); 和中国学生一起上课 (attend classes together with Chinese students); 一周上三天课 (three days of classes per week); 住学生楼三人间 (stay in a three-person room in the student building); 自己做饭/去大学食堂吃饭 (cook your own meals or eat at the university dining hall); 时间：明年一月到七月 (January to July next year); 免学费，生活费自理 (free tuition, living expenses self-funded).","High-scoring sample (report): ‘11月3号 星期一 晴 今天看到一张宣传单，是西安大学请海外学生去他们那里学习。我看了以后非常感兴趣。这次学习时间是明年一月到七月，正好我明年打算休学一年，可以去中国学习。我觉得每周只上三天课很吸引我，这样我就有四天的时间可以出去走走。西安是中国的古城，一定有很多好玩的地方，对我这个中国迷再好不过了!最后，我觉得学校对留学生非常友好。我们住在学生楼，是3个人一间房，不太挤。我还可以去学校的食堂吃饭，我最喜欢吃中国菜了！心动不如行动，我马上就去写申请！’","Write your thoughts on the opportunity — not a description of, or reflection after, the experience."]}}]},{"title":"Section 3: Writing in Chinese","marks":20,"instructions":"Answer one question in 200–250 characters in CHINESE. Responses in the wrong language will not receive credit.","texts":[],"questions":[{"label":"Question 5","marks":20,"answer_lang":"zh","text_en":"Your cousin is asking for your advice on building and maintaining social relationships online. Write an informative email to your cousin describing how to make new friends online and interact safely with them.","text_trad":"你的表親問你在網上交朋友的建議。給他/她寫一封電子郵件，介紹在網上認識新朋友的方法以及如何安全地同他們交流。","text_simp":"你的表亲问你在网上交朋友的建议。给他/她写一封电子邮件，介绍在网上认识新朋友的方法以及如何安全地同他们交流。","answer":{"points":["Text type: email; kind of writing: informative; audience: your cousin.","Address both aspects: how to make new friends online (e.g. regularly updating one's social profile, using search functions to find friends with similar interests, choosing trusted social platforms) and how to interact safely (e.g. being aware of personal information security, seeking help when encountering issues).","Informative writing requires a neutral, objective tone; avoid strongly persuasive expressions such as 必须 (must) and 一定要 (have to).","High-scoring responses maintained a consistently neutral tone, gave detailed examples for both aspects, and showed a broad range of vocabulary and grammatical structures."]},"word_count":"200-250"},{"label":"Question 6","marks":20,"answer_lang":"zh","text_en":"Recently, the restaurant you work for has started using QR codes to take orders. Write a formal letter to your employer evaluating the impact that working with the new ordering system has had on you.","text_trad":"最近，你打工的一家餐館開始使用二維碼點餐。給你的雇主寫一封正式信件，評估這個點餐系統給你工作帶來的影響。","text_simp":"最近，你打工的一家餐馆开始使用二维码点餐。给你的雇主写一封正式信件，评估这个点餐系统给你工作带来的影响。","answer":{"points":["Text type: formal letter; kind of writing: evaluative; audience: employer.","Possible advantages: increased efficiency and reduced workload, improved accuracy when taking orders. Possible disadvantages: lack of human interaction reducing friendly communication with customers; many customers may require assistance to use the system.","Evaluate from your own perspective as a part-time worker in the restaurant, with specific work-related experiences — not from the restaurant-as-business or general workforce perspective."]},"word_count":"200-250"},{"label":"Question 7","marks":20,"answer_lang":"zh","text_en":"Your Chinese class has been given an assignment to research Chinese scientists. Last week, you visited a science exhibition that helped you prepare for the assignment. Write the script for your speech to persuade other students in your class to visit the exhibition.","text_trad":"你要做一個關於中國科學家的中文研究作業。上個星期你參觀了一個科技展，對完成作業很有幫助。寫一篇演講稿，勸説中文班的其他同學也去參觀這個展覽。","text_simp":"你要做一个关于中国科学家的中文研究作业。上个星期你参观了一个科技展，对完成作业很有帮助。写一篇演讲稿，劝说中文班的其他同学也去参观这个展览。","answer":{"points":["Text type: speech (script); kind of writing: persuasive; audience: classmates.","Possible points: the exhibition broadens students' horizons and provides many new ideas; it contains valuable information not easily found online or elsewhere; it offers opportunities to experience inventions and scientific achievements firsthand.","Use a convincing, engaging tone, logical arguments and vivid, relevant examples; avoid relying on prepared/memorised content."]},"word_count":"200-250"},{"label":"Question 8","marks":20,"answer_lang":"zh","text_en":"Your school is holding a writing competition with the theme ‘The Media of Tomorrow’. Write an imaginative story based on the image below as your entry for the competition.","text_trad":"你的學校將舉行以「明日媒體」為主題的寫作比賽。根據下面的圖片寫一個想像性故事作為參加比賽的作品。","text_simp":"你的学校将举行以“明日媒体”为主题的写作比赛。根据下面的图片写一个想象性故事作为参加比赛的作品。","answer":{"points":["Text type: story; kind of writing: imaginative; audience: writing competition committee.","The story must link to the accompanying image (仿作示意圖) — e.g. incorporate the image at the opening, development or conclusion; focus on the people and their facial expressions, or imaginatively extend the function of the newspaper beyond its current real-world use.","Low-scoring responses relied on prepared narratives not adapted to the task."]},"word_count":"200-250","image":{"src":"images/csl-2025-q8.jpg","credit":"仿作示意圖","description":""}}],"choose_one":true}],"sources":{"index_url":"https://www.vcaa.vic.edu.au/assessment/vce/examination-specifications-past-examinations-and-examination-reports/languages/chinese-second-language","exam_pdf_url":"https://vcaatestenvprod.prod.acquia-sites.com/sites/default/files/2025-12/2025-ChineseSL.pdf","audio_url":"https://vcaatestenvprod.prod.acquia-sites.com/sites/default/files/2025-12/2025ChineseSL.zip","report_url":"https://vcaatestenvprod.prod.acquia-sites.com/sites/default/files/2026-02/2025-Chinese-SL-written-report.docx"}},{"track":"csl","year":"2024","exam_date":"Wednesday 20 November 2024","total_marks":75,"sections":[{"title":"Section 1 – Part A: Listening and responding in English","marks":10,"instructions":"You will hear one text. The text will be played twice. There will be a short break between the first and second playings of the text. You may make notes at any time. Listen carefully to the text and then answer the questions in ENGLISH. All responses must be based on the text. Responses in the wrong language will not receive credit.","texts":[{"label":"Text 1","body_trad":null,"body_simp":null,"listening":true,"audio":"audio/csl/csl-2024-text1.mp3"}],"questions":[{"label":"Question 1a","marks":2,"answer_lang":"en","text_en":"What has prompted the conversation?","text_trad":null,"text_simp":null,"answer":{"points":["Elder brother is going to the university (考上大学 = has been accepted into university).","Lanlan and Daming need to buy him a gift."],"notes":"Specify ‘elder brother’, not just ‘brother’."}},{"label":"Question 1b","marks":4,"answer_lang":"en","text_en":"Identify the two items that the speakers decide not to buy and explain why.","text_trad":null,"text_simp":null,"answer":{"points":["They decided not to buy their elder brother’s favourite poster.","Their elder brother has too many posters.","They decided not to buy a cookbook.","Cookbooks can be borrowed from a library."],"notes":"海报 (hǎibào, poster) ≠ 海豹 (seal) / 包 (bag)."}},{"label":"Question 1c","marks":4,"answer_lang":"en","text_en":"Explain the speakers’ final decision.","text_trad":null,"text_simp":null,"answer":{"points":["They will make a cookbook themselves, plus three of the following reasons:","A cookbook is practical.","The elder brother can learn to cook dishes that their mum often makes.","He can cook his favourite dishes when he misses family/them.","They think the elder brother will definitely like it."]}}]},{"title":"Section 1 – Part B: Listening and responding in Chinese","marks":10,"instructions":"You will hear one text. The text will be played twice. There will be a short break between the first and second playings of the text. You may make notes at any time. Listen carefully to the text and then answer the questions in complete sentences in CHINESE. All responses must be based on the text. Responses in the wrong language will not receive credit.","texts":[{"label":"Text 2","body_trad":null,"body_simp":null,"listening":true,"gloss":["员工/員工 yuán gōng"],"audio":"audio/csl/csl-2024-text2.mp3"}],"questions":[{"label":"Question 2a","marks":3,"answer_lang":"zh","text_en":"Why would customers be attracted to visiting this store?","text_trad":"客人為什麼會喜歡來這家店？","text_simp":"客人为什么会喜欢来这家店？","answer":{"points":["因为这家店的面包是本地最好吃的 (because the bread in this shop is the most delicious locally)","客人可以自己做喜欢的奶茶 (customers can make their own favourite milk tea)","还可以一边看风景一边吃东西 (and they can also enjoy the view while eating)"],"notes":"Do not omit 本地."}},{"label":"Question 2b","marks":4,"answer_lang":"zh","text_en":"Outline Mr Wang’s requirements of the staff who work in the store.","text_trad":"概述王先生對店裡員工的要求。","text_simp":"概述王先生对店里员工的要求。","answer":{"points":["王先生要求员工及时把桌子收干净 (Mr Wang requires staff to clean the tables promptly)","早上的员工七点半要到店里 (morning staff must arrive by 7.30 am)","下午的员工要提前换好工作服来上班 (afternoon staff need to change into their uniforms before coming to work)","做面包的员工早上很早要到店里 (the bakers must arrive at the shop very early in the morning)"],"notes":"Key points often missed: 及时, 早上的员工, 提前."}},{"label":"Question 2c","marks":3,"answer_lang":"zh","text_en":"What benefits can the students get from working in this store?","text_trad":"學生在這家店打工有哪些好處？","text_simp":"学生在这家店打工有哪些好处？","answer":{"points":["学生下班后可以带两个面包回家 (students can take two loaves of bread home after work)","每个月有一次下午茶 (attend a monthly afternoon tea)","可以跟店里最好的面包师学做面包 (learn to make bread from the shop’s best baker)"],"notes":"Key phrases: 每个月, 店里最好的."}}]},{"title":"Section 2 – Part A: Reading, listening and responding in English","marks":20,"instructions":"You have five minutes to read Text 3A. At the end of the five minutes, Text 3B, a listening text, will be played. The text will be played twice. There will be a short break between the first and second playings of the text. You may make notes at any time. Answer the questions in ENGLISH. Questions may relate to either Text 3A or Text 3B, or to both texts. All responses must be based on the texts. Responses in the wrong language will not receive credit.","texts":[{"label":"Text 3A","body_trad":"現代人的理想\n小白\n很多人認為現代人的生活太舒服了，有理想的人很少。下面是來自三位市民的故事：\n劉月在家門口看到一隻受傷的小狗，她用社交平台為小狗找到了一家動物醫院。兩個星期後，小狗出院了。後來，劉月成立了一個動物救援會，讓更多的人來關愛受傷的動物。\n高美回老家開了一家少兒音樂中心，給小城市的孩子們更好的學音樂的機會。她和上海的一家音樂學院合作，請有名的老師給孩子們上網課。她上個月還開了一場網上音樂會。\n黃英在一所語言學校工作，她利用週末的時間辦了很多有趣的文化活動。下個月，她還準備請不同國家的人做演講，放不同語言的電影。她辦的活動提高了大家對多元文化的理解。\n相信社會在這些人手中會變得更好！","body_simp":"现代人的理想\n小白\n很多人认为现代人的生活太舒服了，有理想的人很少。下面是来自三位市民的故事：\n刘月在家门口看到一只受伤的小狗，她用社交平台为小狗找到了一家动物医院。两个星期后，小狗出院了。后来，刘月成立了一个动物救援会，让更多的人来关爱受伤的动物。\n高美回老家开了一家少儿音乐中心，给小城市的孩子们更好的学音乐的机会。她和上海的一家音乐学院合作，请有名的老师给孩子们上网课。她上个月还开了一场网上音乐会。\n黄英在一所语言学校工作，她利用周末的时间办了很多有趣的文化活动。下个月，她还准备请不同国家的人做演讲，放不同语言的电影。她办的活动提高了大家对多元文化的理解。\n相信社会在这些人手中会变得更好！","listening":false,"gloss":["市民 shì mín","受伤/受傷 shòu shāng","救援 jiù yuán","演讲/演講 yǎn jiǎng","理解 lǐ jiě"]},{"label":"Text 3B","body_trad":null,"body_simp":null,"listening":true,"audio":"audio/csl/csl-2024-text3b.mp3"}],"questions":[{"label":"Question 3a","marks":2,"answer_lang":"en","text_en":"Compare the different views expressed by the author at the beginning and the end of the text.","text_trad":null,"text_simp":null,"answer":{"points":["At the beginning, the author expressed that people’s lives are too comfortable these days and few people have ideals.","At the end of the article, he trusts the society will become better in the hands of the people mentioned in the text."],"notes":"‘Few people have ideals’ ≠ ‘few ideal people’."}},{"label":"Question 3b","marks":3,"answer_lang":"en","text_en":"Identify the ways in which Liu Yue and Gao Mei used the internet.","text_trad":null,"text_simp":null,"answer":{"points":["Liu Yue used a social media platform to find an animal hospital/vet for the dog.","Gao Mei invited famous music teachers to give online lessons.","And she held an online concert last month."],"notes":"Include ‘social platform’; ‘online concert’ ≠ ‘online music festival’."}},{"label":"Question 3c","marks":2,"answer_lang":"en","text_en":"What is Huang Ying planning to do next month?","text_trad":null,"text_simp":null,"answer":{"points":["Invite people from different countries to give speeches.","Play movies in different languages."],"notes":"放电影 = play a movie, not ‘put movie’."}},{"label":"Question 3d","marks":5,"answer_lang":"en","text_en":"What did Li Ming gain from his involvement in the project?","text_trad":null,"text_simp":null,"answer":{"points":["They felt happy when they heard elders talk about their happy past.","They became friends with elders.","They learned how to communicate with elders.","They learned from elders / they learned how to plant flowers from an elderly person.","They gained a sense of accomplishment."],"notes":"‘Li Ming felt happy’ was commonly missed. (Report wording uses ‘they’.)"}},{"label":"Question 3e","marks":8,"answer_lang":"en","text_en":"Summarise the initiatives of the four people and their contributions to society.","text_trad":null,"text_simp":null,"answer":{"points":["Liu Yue: set up an animal rescue club; enabled more people to look after injured animals.","Gao Mei: opened a youth music centre; provided children in small cities with better opportunities to learn music.","Huang Ying: uses weekend time to organise cultural activities; raised everyone’s understanding of multiculturalism.","Li Ming: produced a TV program about a Chinese nursing home; made more people start caring about the lives of the elderly."],"notes":"会 here = club/organisation, not ‘meeting’; keep details: injured, small cities, weekend, Chinese nursing home. Address both initiatives and contributions; do not translate the whole text."}}]},{"title":"Section 2 – Part B: Reading and responding in Chinese","marks":15,"instructions":"Read the text and then answer the question in approximately 150 characters in CHINESE. Your response must be based on the text. Answer the question in complete sentences in CHINESE. Responses in the wrong language will not receive credit.","texts":[{"label":"Text 4","body_trad":"網友們，你們好嗎？我昨天和弟弟去市中心新開的科技館參觀。你們覺得新科技館看起來怎麼樣？\n我們十點到那兒，已經沒有免費票了。不過，我們看了最想看的科技歷史展：有爺爺奶奶說過的黑白電視機，爸爸媽媽小時候的電話機，真有意思！\n我們還看了一部4D電影。我們「變成」了海裡的美人魚，和魚兒一起開心地游泳。半小時的影片感覺很快就看完了。\n最後，我帶弟弟去了「太空站」。我試穿了太空服。雖然弟弟也想穿，但衣服太大了，他穿不了。\n我們在四點關門前就出來了。你們有空也去看看！","body_simp":"网友们，你们好吗？我昨天和弟弟去市中心新开的科技馆参观。你们觉得新科技馆看起来怎么样？\n我们十点到那儿，已经没有免费票了。不过，我们看了最想看的科技历史展：有爷爷奶奶说过的黑白电视机，爸爸妈妈小时候的电话机，真有意思！\n我们还看了一部4D电影。我们“变成”了海里的美人鱼，和鱼儿一起开心地游泳。半小时的影片感觉很快就看完了。\n最后，我带弟弟去了“太空站”。我试穿了太空服。虽然弟弟也想穿，但衣服太大了，他穿不了。\n我们在四点关门前就出来了。你们有空也去看看！","listening":false,"gloss":["展 zhǎn"],"image":{"src":"images/csl-2024-text4.jpg","credit":"仿作示意圖","description":""}}],"questions":[{"label":"Question 4","marks":15,"answer_lang":"zh","text_en":"You have read the blog article with the photo above, and you really want to introduce this newly opened science and technology museum to your classmates in your Chinese class. Write the script of your speech to inform your classmates about the museum.","text_trad":"你看了上面帶照片的博客文章，很想把這個新開的科技館介紹給你中文班的同學。寫出你的演講稿，給同學們介紹這個科技館。","text_simp":"你看了上面带照片的博客文章，很想把这个新开的科技馆介绍给你中文班的同学。写出你的演讲稿，给同学们介绍这个科技馆。","answer":{"points":["Text type: script of speech; kind of writing: informative; audience: classmates in Chinese class. Approximately 150 characters; assessed holistically.","Include 科技馆的外观 (a description of the museum's exterior based on the image) and four of: 位置 (location); 十点以前有免费票/免费票数量有限 (free tickets before 10.00 am / limited free tickets); 参观科技历史展：黑白电视机、电话机 (science and technology history exhibition: black and white TV, telephone); 看4D电影 (watch 4D movies); 在太空站试穿太空服 (try on space suit at the space station); 四点关门 (close at 4.00 pm).","Reorganise information logically for a speech rather than following the blog's structure; do not overuse idioms."]}}]},{"title":"Section 3: Writing in Chinese","marks":20,"instructions":"Answer one question in 200–250 characters in CHINESE. Responses in the wrong language will not receive credit.","texts":[],"questions":[{"label":"Question 5","marks":20,"answer_lang":"zh","text_en":"Recently, you have been trying to introduce some healthy habits into your lifestyle. Write a diary entry to reflect on your experience of adopting one of these habits this month.","text_trad":"最近，你在嘗試把一些健康習慣融入你的生活。寫一篇日記，回顧你一個月來養成其中一個健康生活習慣的經歷。","text_simp":"最近，你在尝试把一些健康习惯融入你的生活。写一篇日记，回顾你一个月来养成其中一个健康生活习惯的经历。","answer":{"points":["Text type: journal entry; kind of writing: personal; audience: yourself.","Focus on ONE habit (e.g. exercise, healthy diet, healthy routines, device-free time): why you chose it, challenges in maintaining it, and how it benefited your overall health over the month.","Do not describe three habits, and link the habit to health benefits (not only to studies)."]},"word_count":"200-250"},{"label":"Question 6","marks":20,"answer_lang":"zh","text_en":"Your school’s student council recently organised a Chinese dance performance. Write a report to the president of the student council in which you evaluate the success and the shortcomings of this event.","text_trad":"你學校的學生會最近組織了一場中國舞蹈表演。給學生會的會長寫一份報告，評估這次表演活動的成功和不足之處。","text_simp":"你学校的学生会最近组织了一场中国舞蹈表演。给学生会的会长写一份报告，评估这次表演活动的成功和不足之处。","answer":{"points":["Text type: report; kind of writing: evaluative; audience: president of the student council.","Possible successes: authentically showcased Chinese culture, well-received by students, exquisite costumes and props. Possible shortcomings: tickets too expensive, timing conflicted with exams, low awareness among students, some performers not well prepared.","Evaluate this specific event (not cultural events in general); successes and shortcomings must not contradict each other."]},"word_count":"200-250"},{"label":"Question 7","marks":20,"answer_lang":"zh","text_en":"A famous travel vlogger that you follow is planning to come to Australia to film an episode but has not yet decided which city to visit. Write an email to the vlogger to persuade them to film the episode in your favourite Australian city.","text_trad":"一個你一直關注的知名旅遊視頻博主將要來澳大利亞做一期節目，但是還沒有決定來哪個城市。給這個博主寫一封郵件勸説他/她來你最喜歡的澳大利亞城市做這期節目。","text_simp":"一个你一直关注的知名旅游视频博主将要来澳大利亚做一期节目，但是还没有决定来哪个城市。给这个博主写一封邮件劝说他/她来你最喜欢的澳大利亚城市做这期节目。","answer":{"points":["Text type: email; kind of writing: persuasive; audience: the travel vlogger.","Link your city's unique features (report example: Melbourne's natural scenery, diverse cuisine, kindness of Melbournians, CBD buildings as a highlight) to how they benefit the vlogger's episode.","Use a persuasive tone, not a neutral introduction."]},"word_count":"200-250"},{"label":"Question 8","marks":20,"answer_lang":"zh","text_en":"One day, you enter the classroom and notice that your teacher is a prominent Chinese person from ancient times. Write an imaginative story for a youth publication about what happens next.","text_trad":"一天，你走進教室，發現一位古代的中國名人是你的老師。給一本青年讀物寫一個想像性的故事，敘述接下來發生的事。","text_simp":"一天，你走进教室，发现一位古代的中国名人是你的老师。给一本青年读物写一个想象性的故事，叙述接下来发生的事。","answer":{"points":["Text type: story; kind of writing: imaginative; audience: youth readers.","The teacher must be a prominent Chinese person from ancient times (e.g. Qin Shi Huang, Li Bai, Kongzi) — not a mythological figure or a person from modern Chinese history.","High-scoring example: an ancient Chinese poet took the author back in time to experience how he became world-renowned, teaching that life experiences are the best lessons."]},"word_count":"200-250"}],"choose_one":true}],"sources":{"index_url":"https://www.vcaa.vic.edu.au/assessment/vce/examination-specifications-past-examinations-and-examination-reports/languages/chinese-second-language","exam_pdf_url":"https://vcaatestenvprod.prod.acquia-sites.com/sites/default/files/2025-04/2024lang-chineseSL-w.pdf","audio_url":"https://vcaatestenvprod.prod.acquia-sites.com/sites/default/files/2025-04/2024ChineseSL.zip","report_url":"https://vcaatestenvprod.prod.acquia-sites.com/sites/default/files/2025-04/2024chineseSL-written-report.docx"}},{"track":"csl","year":"2023","exam_date":"Wednesday 15 November 2023","total_marks":75,"sections":[{"title":"Section 1 – Part A: Listening and responding in English","marks":10,"instructions":"You will hear one text. The text will be played twice. There will be a short break between the first and second playings of the text. You may make notes at any time. Listen carefully to the text and then answer the questions in ENGLISH. All responses must be based on the text. Responses in the wrong language will not receive credit.","texts":[{"label":"Text 1","body_trad":null,"body_simp":null,"listening":true,"audio":"audio/csl/csl-2023-text1.mp3"}],"questions":[{"label":"Question 1a","marks":4,"answer_lang":"en","text_en":"Identify four reasons why Dalong is tired.","text_trad":null,"text_simp":null,"answer":{"points":["Dalong leaves home very early for work and comes home very late every day.","He needs to look after his child at night when his wife goes to sleep.","He needs to help his wife do household chores.","In the past few weeks, he has been redoing the garden (重新做花园)."]}},{"label":"Question 1b","marks":2,"answer_lang":"en","text_en":"What concerns does Dalong have when looking for help?","text_trad":null,"text_simp":null,"answer":{"points":["Dalong is concerned that it is too expensive.","It is difficult to find somebody to help immediately."]}},{"label":"Question 1c","marks":4,"answer_lang":"en","text_en":"Explain Dalong’s final decision to solve his issue.","text_trad":null,"text_simp":null,"answer":{"points":["Dalong is going to ask his elder brother to help with gardening and his elder sister to help with household chores.","His elder brother loves gardening.","He will ask his elder sister to help with household chores because his sister doesn’t live far.","Dalong has a good relationship with his siblings (inferred from 我怎么把他们忘了呢？)."]}}]},{"title":"Section 1 – Part B: Listening and responding in Chinese","marks":10,"instructions":"You will hear one text. The text will be played twice. There will be a short break between the first and second playings of the text. You may make notes at any time. Listen carefully to the text and then answer the questions in complete sentences in CHINESE. All responses must be based on the text. Responses in the wrong language will not receive credit.","texts":[{"label":"Text 2","body_trad":null,"body_simp":null,"listening":true,"gloss":["家务/家務 jiā wù","帮/幫 bāng","演/演 yǎn","灯笼/燈籠 dēng long"],"audio":"audio/csl/csl-2023-text2.mp3"}],"questions":[{"label":"Question 2a","marks":4,"answer_lang":"zh","text_en":"What are the celebration activities that took place at the festival?","text_trad":"節日舉行了哪些慶祝活動？","text_simp":"节日举行了哪些庆祝活动？","answer":{"points":["中国来的学生演有关中秋节来历的话剧。(The students from China performed a drama about the origin of the Mid-Autumn Festival.)","大家一起唱中文歌。(Everyone sang Chinese songs together.)","中国学生教大家做月饼。(Students from China taught everyone how to make mooncakes.)","大家还在教室里一起学古诗。(Everyone learnt ancient poems together in the classroom.)"],"notes":"学古诗 replaced 灯笼游行 (lantern parade) due to wet weather; fewer than 15% of students included it. Answer in complete sentences."}},{"label":"Question 2b","marks":3,"answer_lang":"zh","text_en":"Why does Xiaomei think that students from China are very imaginative?","text_trad":"小美為什麼認為中國來的學生很有想像力？","text_simp":"小美为什么认为中国来的学生很有想象力？","answer":{"points":["因为他们把月饼做成爱心、兔子和小花的样子。(Because they made mooncakes into shapes of hearts, rabbits and flowers.)","做好的月饼有红的、绿的，五颜六色，还有各种各样的口味。(The finished mooncakes are in red, green and all kinds of colours. There are also various flavours of moon cakes.)"]}},{"label":"Question 2c","marks":3,"answer_lang":"zh","text_en":"Why has this festival been memorable for Zhang Cheng?","text_trad":"張成為什麼覺得這個節日讓他印像很深？","text_simp":"张成为什么觉得这个节日让他印象很深？","answer":{"points":["因为这是张成第一次在国外过中国节日。(Because this was the first time Zhang Cheng celebrated a Chinese festival abroad.)","他想不到大家都这么喜欢中国文化。(He was pleasantly surprised that everyone loves Chinese culture.)","大家还给他写了明信片，这真是一种别样的节日祝福。(He received a postcard from everyone, which was really a special festive blessing.)"]}}]},{"title":"Section 2 – Part A: Reading, listening and responding in English","marks":20,"instructions":"You have five minutes to read Text 3A. At the end of the five minutes, Text 3B, a listening text, will be played. The text will be played twice. There will be a short break between the first and second playings of the text. You may make notes at any time. Answer the questions in ENGLISH. Questions may relate to either Text 3A or Text 3B, or to both texts. All responses must be based on the texts. Responses in the wrong language will not receive credit.","texts":[{"label":"Text 3A","body_trad":"智能化住房\n想像你天熱的時候在回家路上，給家裡打一個電話，冷氣就會自動打開。一進家門，馬上可以聽到友好的問候,你會不會覺得住在這樣的房子裡很有人情味呢？近年來，人們對住房的舒適度有了更高的期望。另外，又因為人工智能的進步，智能化住房開始在大城市興起。讓我們一起來看看這些房子裡是什麼樣子的吧！\n要是你想做飯，人工智能會給你各種意見，教你做出美味可口的飯菜。有人開玩笑說：“如果有一天人工智能出現了問題，人們是不是就不會做飯了？”當你心情不好的時候，它可以說笑話、放音樂讓你開心。還有，在外上班的父母在辦公室裡用電腦就可以看到孩子在家裡做什麼，跟自己在孩子身邊一樣。\n當然，智能化住房不是所有人都住得起。也有人不太喜歡智能化住房，他們怕住在這樣的房子裡讓人變懶。你認為智能化住房怎麼樣呢？","body_simp":"智能化住房\n想象你天热的时候在回家路上，给家里打一个电话，冷气就会自动打开。一进家门，马上可以听到友好的问候，你会不会觉得住在这样的房子里很有人情味呢？近年来，人们对住房的舒适度有了更高的期望。另外，又因为人工智能的进步，智能化住房开始在大城市兴起。让我们一起来看看这些房子里是什么样子的吧！\n要是你想做饭，人工智能会给你各种意见，教你做出美味可口的饭菜。有人开玩笑说：“如果有一天人工智能出现了问题，人们是不是就不会做饭了？”当你心情不好的时候，它可以说笑话、放音乐让你开心。还有，在外上班的父母在办公室里用电脑就可以看到孩子在家里做什么，跟自己在孩子身边一样。\n当然，智能化住房不是所有人都住得起。也有人不太喜欢智能化住房，他们怕住在这样的房子里让人变懒。你认为智能化住房怎么样呢？","listening":false,"gloss":["智能 smart/intelligence","舒适度/舒適度 shū shì dù","懒/懶 lǎn"],"image":{"src":"images/csl-2023-text3a.jpg","credit":"仿作示意圖","description":""}},{"label":"Text 3B","body_trad":null,"body_simp":null,"listening":true,"audio":"audio/csl/csl-2023-text3b.mp3"}],"questions":[{"label":"Question 3a","marks":2,"answer_lang":"en","text_en":"What changes have led to the increasing popularity of smart houses?","text_trad":null,"text_simp":null,"answer":{"points":["People’s higher expectations (更高的期望) for the comfort of houses and the advancement of artificial intelligence have led to the increasing popularity of smart houses."]}},{"label":"Question 3b","marks":6,"answer_lang":"en","text_en":"Outline the advantages of a smart house when its owner is at home and when its owner is away. Provide examples from the text.","text_trad":null,"text_simp":null,"answer":{"points":["At home: Gives owners the feeling of human touch by greeting them in a friendly manner as soon as they enter the house.","At home: Gives owners various suggestions such as teaching them to cook delicious meals.","At home: Cheers owners up by telling jokes and/or playing music.","At home: Remotely controls lights and kitchen appliances using wi-fi or smartphone (from the visual image).","Away from home: Remotely controls the air conditioner by calling home.","Away from home: Parents can use the computer in the office to watch/see what their children are doing at home, as if they were next to them."]}},{"label":"Question 3c","marks":4,"answer_lang":"en","text_en":"Outline four functions of the smart watch that Li Ming bought.","text_trad":null,"text_simp":null,"answer":{"points":["It can use voice to send and receive messages.","It can remind people when to take medicine.","It can check the weather forecast.","It can check public transport information."]}},{"label":"Question 3d","marks":2,"answer_lang":"en","text_en":"What does Wang Yue suggest to resolve Li Ming’s issues?","text_trad":null,"text_simp":null,"answer":{"points":["Two of the following:","Improve and update the reminder function.","Send someone to his grandfather’s home to teach him how to use it.","His grandfather can go to the shop to get help."]}},{"label":"Question 3e","marks":6,"answer_lang":"en","text_en":"Summarise the challenges associated with the use of smart technology that are mentioned in both Text 3A and Text 3B.","text_trad":null,"text_simp":null,"answer":{"points":["Not everyone can afford it.","People are afraid that it will make people lazy.","If AI fails to function, people may not know what to do.","Voice function can’t be used immediately.","It can cause anxiety to the user when important functions don’t work.","Older people have difficulty using smart products."]}}]},{"title":"Section 2 – Part B: Reading and responding in Chinese","marks":15,"instructions":"Read the text and then answer the question in approximately 150 characters in CHINESE. Your response must be based on the text. Answer the question in complete sentences in CHINESE. Responses in the wrong language will not receive credit.","texts":[{"label":"Text 4","body_trad":"讀書送愛心活動\n墨爾本中文讀書會又有活動了！\n時間：每個月第一個星期日\n地點：公園路6號\n帶著自己讀過的書，來和其他人交換著讀吧！每讀完一本，你要寫一個讀後感。每個讀後感可以讓中國山區小學的學生得到五元錢的助學金。活動期間，一些有名的作家會來談他們的寫作心得，教大家怎麼寫好作文。在聖誕節假期，為山區學生助力最多的十個人有機會和讀書會的會長一起去中國旅行，看望那些大山里的學生們。\n機會難得，如果你有興趣，請快到讀書會報名。","body_simp":"读书送爱心活动\n墨尔本中文读书会又有活动了！\n时间：每个月第一个星期日\n地点：公园路6号\n带着自己读过的书，来和其他人交换着读吧！每读完一本，你要写一个读后感。每个读后感可以让中国山区小学的学生得到五元钱的助学金。活动期间，一些有名的作家会来谈他们的写作心得，教大家怎么写好作文。在圣诞节假期，为山区学生助力最多的十个人有机会和读书会的会长一起去中国旅行，看望那些大山里的学生们。\n机会难得，如果你有兴趣，请快到读书会报名。","listening":false,"gloss":["读/讀 dú","山区/山區 shān qū","助学金/助學金 zhù xué jīn"]}],"questions":[{"label":"Question 4","marks":15,"answer_lang":"zh","text_en":"You have previously participated in the activity described above. Write an email to one of your classmates in your Chinese class to persuade them to sign up for this upcoming activity.","text_trad":"你之前參加過上面描述的活動，給你中文班的一位同學寫一封郵件，勸他/她報名參加這個即將舉行的活動。","text_simp":"你之前参加过上面描述的活动，给你中文班的一位同学写一封邮件，劝他/她报名参加这个即将举行的活动。","answer":{"points":["Kind of writing: persuasive; text type: email to a classmate in your Chinese class. Approximately 150 characters; assessed holistically.","Main relevant points of the stimulus: 时间/地点 (time/venue); 读自己没读过的书/和别人交换书读 (read books you haven't read / exchange books with others); 每读一本书，要写读后感 (write a book review for each book read); 每个读后感可让中国山区小学的学生得到五元助学金 (for each book review, a primary school pupil in China's mountainous areas may receive a 5-yuan stipend); 见到一些有名的作家谈写作心得，教大家怎么写好作文 (meet famous writers who talk about writing experience and teach how to write a good essay); 有机会去中国旅行，看望山区里的学生 (opportunity to travel to China and visit the pupils in mountainous areas).","Include time and venue (required to promote a public event) and email features (time/date of email in the correct place); paraphrase rather than copying verbatim; do not invent new information."]}}]},{"title":"Section 3: Writing in Chinese","marks":20,"instructions":"Answer one question in 200–250 characters in CHINESE. Responses in the wrong language will not receive credit.","texts":[],"questions":[{"label":"Question 5","marks":20,"answer_lang":"zh","text_en":"During the last holiday, you received your learner’s permit and started learning to drive. Write a journal entry describing the experience of your first drive.","text_trad":"上個假期你拿到了學習駕照並開始學習開車。寫一篇日記描述你第一次學開車的經歷。","text_simp":"上个假期你拿到了学习驾照并开始学习开车。写一篇日记描述你第一次学开车的经历。","answer":{"points":["Kind of writing: personal; text type: diary/journal entry (include date, time, place, personal feelings and reflections).","Stay on the topic of learning to drive for the first time; do not drift into sightseeing/shopping or independent driving after obtaining a full licence."]},"word_count":"200-250"},{"label":"Question 6","marks":20,"answer_lang":"zh","text_en":"Recently, a well-known sports person you have been following on social media retired from their playing career. Write a blog to inform the general public about their sporting career and the contribution of this person.","text_trad":"最近一個你在社交媒體上一直關注的有名的運動員退役了。寫一篇博客給公眾介紹他/她的職業生涯和貢獻。","text_simp":"最近一个你在社交媒体上一直关注的有名的运动员退役了。写一篇博客给公众介绍他/她的职业生涯和贡献。","answer":{"points":["Kind of writing: informative; text type: blog post for the general public. Only 2% of students chose this topic.","Cover e.g. natural talent, challenges/hardships on the road to fame, achievements and contributions to the sport, from an objective perspective with impersonal expressions; generally no particular point of view (otherwise it becomes persuasive/evaluative)."]},"word_count":"200-250"},{"label":"Question 7","marks":20,"answer_lang":"zh","text_en":"Your school will be a part of the ‘Future Schools’ project. The principal has proposed a four-day schooling week from next year and asked for the students’ opinions. Write a letter to your principal evaluating the advantages and disadvantages of the proposed change.","text_trad":"你們學校將加入“未來學校”項目。校長提議從明年起每個星期上四天課並徵求學生的意見。給你的校長寫一封信，評估這樣做的優缺點。","text_simp":"你们学校将加入“未来学校”项目。校长提议从明年起每个星期上四天课并征求学生的意见。给你的校长写一封信，评估这样做的优缺点。","answer":{"points":["Kind of writing: evaluative; text type: letter to the principal (polite, respectful register).","Evaluate the advantages and disadvantages of the four-day school week proposal itself, not school equipment/space.","Avoid inappropriate formulaic expressions (report example: 水能载舟，亦能覆舟) and nuance errors such as 可以 (may/permission) vs 能 (can/ability)."]},"word_count":"200-250"},{"label":"Question 8","marks":20,"answer_lang":"zh","text_en":"When you visited a Chinese art exhibition, you saw a red door in the corner of the exhibition hall. You walked through it out of curiosity and something incredible happened. Write an imaginative story about what happened next. Your story will be published in a magazine for young readers.","text_trad":"你去參觀一個中國藝術展，在展廳的角落看見一扇紅色的門，好奇的你穿過這扇門，不可思議的事發生了。寫一個想像故事描述接下來發生的事，你的故事將發表在一本青年雜誌上。","text_simp":"你去参观一个中国艺术展，在展厅的角落看见一扇红色的门，好奇的你穿过这扇门，不可思议的事发生了。写一个想象故事描述接下来发生的事，你的故事将发表在一本青年杂志上。","answer":{"points":["Kind of writing: imaginative; text type: story for a magazine for young readers.","NOTE: the 2023 written external assessment report contains no specific comment on Question 8 (it comments on Questions 5-7 only); guidance above is limited to the task wording and Section 3 criteria."]},"word_count":"200-250"}],"choose_one":true}],"sources":{"index_url":"https://www.vcaa.vic.edu.au/assessment/vce/examination-specifications-past-examinations-and-examination-reports/languages/chinese-second-language","exam_pdf_url":"https://www.vcaa.vic.edu.au/sites/default/files/Documents/exams/chinese2nd/2023/2023lang-chineseSL-w.pdf","audio_url":"https://www.vcaa.vic.edu.au/sites/default/files/Documents/exams/chinese2nd/2023/2023ChineseSL.zip","report_url":"https://www.vcaa.vic.edu.au/sites/default/files/Documents/exams/chinese2nd/2023/2023chineseSL-written-report.docx"}}];
+const UI = {
+trad:{title:"VCE 中文考古題測驗",sub:"VCAA 歷屆試題 · 聽力／閱讀／寫作",
+tracks:{cfl:"CFL 第一語言",csla:"CSLA 第二語言進階",csl:"CSL 第二語言"},
+trackFull:{cfl:"Chinese First Language",csla:"Chinese Second Language Advanced",csl:"Chinese Second Language"},
+yearsTitle:"考古題試卷",past:"考古題",total:"總分",marks:"分",timing:"閱讀 15 分鐘 + 作答 2 小時",
+dlStudent:"下載學生題目卷 PDF",dlAnswers:"下載解答 PDF",teacherOn:"教師模式：開",teacherOff:"教師模式：關",
+chooseOne:"選一題作答",ansEn:"用英文作答",ansZh:"用中文作答",wordReq:"字數要求",
+listening:"聽力音檔",playedTwice:"考試時播放兩次，兩次之間有短暫停頓",dlMp3:"下載 mp3",
+noTranscript:"試卷不印聽力稿，請直接聽音檔作答。",gloss:"詞語提示",imageNote:"圖片說明",credit:"仿作示意圖",
+answerTitle:"解答要點（教師模式）",
+teacherBar:"教師模式已開啟：橘字為 VCAA 評分報告的 sample answers／答題要點指示，非完整範文。",
+notes:"評分報告提醒",taskInfo:"題型要求",sample:"高分範例（評分報告原文）",criteria:"評分準則",
+answerSrc:"來源：VCAA 評分報告 sample answers，非完整範文",
+official:"官方連結",index:"VCAA 官方索引",examPdf:"官方試卷 PDF",audioZip:"官方音檔（zip）",report:"評分報告",
+examDate:"考試日期",
+foot1:"本頁試題、音檔與解答要點來自 VCAA 官方考古題與評分報告，整理給學生練習用。",
+foot2:"音檔為 VCAA 官方 mp3，逐文本播放；解答 PDF 可直接下載。",
+made:"Shelleytaiwan 製作"},
+simp:{title:"VCE 中文考古题测验",sub:"VCAA 历届试题 · 听力／阅读／写作",
+tracks:{cfl:"CFL 第一语言",csla:"CSLA 第二语言进阶",csl:"CSL 第二语言"},
+trackFull:{cfl:"Chinese First Language",csla:"Chinese Second Language Advanced",csl:"Chinese Second Language"},
+yearsTitle:"考古题试卷",past:"考古题",total:"总分",marks:"分",timing:"阅读 15 分钟 + 作答 2 小时",
+dlStudent:"下载学生题目卷 PDF",dlAnswers:"下载解答 PDF",teacherOn:"教师模式：开",teacherOff:"教师模式：关",
+chooseOne:"选一题作答",ansEn:"用英文作答",ansZh:"用中文作答",wordReq:"字数要求",
+listening:"听力音档",playedTwice:"考试时播放两次，两次之间有短暂停顿",dlMp3:"下载 mp3",
+noTranscript:"试卷不印听力稿，请直接听音档作答。",gloss:"词语提示",imageNote:"图片说明",credit:"仿作示意图",
+answerTitle:"解答要点（教师模式）",
+teacherBar:"教师模式已开启：橘字为 VCAA 评分报告的 sample answers／答题要点指示，非完整范文。",
+notes:"评分报告提醒",taskInfo:"题型要求",sample:"高分范例（评分报告原文）",criteria:"评分准则",
+answerSrc:"来源：VCAA 评分报告 sample answers，非完整范文",
+official:"官方链接",index:"VCAA 官方索引",examPdf:"官方试卷 PDF",audioZip:"官方音档（zip）",report:"评分报告",
+examDate:"考试日期",
+foot1:"本页试题、音档与解答要点来自 VCAA 官方考古题与评分报告，整理给学生练习用。",
+foot2:"音档为 VCAA 官方 mp3，逐文本播放；解答 PDF 可直接下载。",
+made:"Shelleytaiwan 制作"}
+};
+let S = {track:TRACK, year:(DATA[0]||{}).year||"2025", lang:"trad", teacher:false, fs:1};
+try{ const saved = JSON.parse(localStorage.getItem("vce_chinese_state_"+TRACK)||"null");
+  if(saved) S = Object.assign(S, saved, {track:TRACK}); if(!DATA.some(p=>p.year===S.year)) S.year=DATA[0].year; }catch(e){}
+function save(){ try{ localStorage.setItem("vce_chinese_state_"+TRACK, JSON.stringify(S)); }catch(e){} }
+function T(){ return UI[S.lang]; }
+function paper(){ return DATA.find(p=>p.year===S.year) || DATA[0]; }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+  .replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function bodyHTML(body){
+  return body.split("\n").map(function(ln){
+    ln = ln.trim(); if(!ln) return "";
+    if(ln.startsWith("[") && /copyright|not supplied|Visual stimulus|圖片|图片/i.test(ln))
+      return '<div class="imagenote">'+esc(ln.replace(/^\[|\]$/g,""))+"</div>";
+    return "<p>"+esc(ln)+"</p>";
+  }).join("");
+}
+function imageHTML(img){
+  if(!img) return "";
+  return '<figure class="stim"><img src="'+esc(asset(img.src))+'" alt="'+esc(img.description||"")+'">'
+    +'<figcaption>'+esc(T().credit)+"</figcaption></figure>";
+}
+function answerHTML(q){
+  if(!S.teacher || !q.answer) return "";
+  const a = q.answer; let h = '<div class="answer"><h5>'+esc(T().answerTitle)+"</h5>";
+  if(a.task) h += "<p><strong>"+esc(T().taskInfo)+"：</strong>"+esc(a.task)+"</p>";
+  if(a.points && a.points.length)
+    h += "<ul>"+a.points.map(p=>"<li>"+esc(p)+"</li>").join("")+"</ul>";
+  if(a.notes) h += "<p><strong>"+esc(T().notes)+"：</strong>"+esc(a.notes)+"</p>";
+  if(q.sample) h += "<p><strong>"+esc(T().sample)+"：</strong></p>"
+    + q.sample.split("\n").filter(x=>x.trim()).map(x=>"<p>"+esc(x)+"</p>").join("");
+  h += '<p class="src">'+esc(T().answerSrc)+"</p></div>";
+  return h;
+}
+function textHTML(t){
+  const u = T(); let h = '<div class="textcard"><h4>'+esc(t.label)+"</h4>";
+  if(t.listening){
+    h += "<p>"+esc(u.noTranscript)+"</p>";
+    if(t.audio) h += '<div class="audiobox"><strong>'+esc(u.listening)+" · "+esc(t.label)+"</strong>"
+      + '<audio controls preload="metadata" src="'+esc(asset(t.audio))+'"></audio>'
+      + '<div class="hint">'+esc(u.playedTwice)+' · <a href="'+esc(asset(t.audio))+'" download>'+esc(u.dlMp3)+"</a></div></div>";
+  } else {
+    h += bodyHTML(S.lang==="trad" ? (t.body_trad||t.body_simp||"") : (t.body_simp||t.body_trad||""));
+  }
+  if(t.image) h += imageHTML(t.image);
+  if(t.image_note) h += '<div class="imagenote"><strong>'+esc(u.imageNote)+"：</strong>"+esc(t.image_note)+"</div>";
+  if(t.gloss && t.gloss.length)
+    h += '<div class="gloss"><span>'+esc(u.gloss)+"</span>"
+      + t.gloss.map(g=>"<span>"+esc(g)+"</span>").join("")+"</div>";
+  return h+"</div>";
+}
+function questionHTML(q){
+  const u = T();
+  let h = '<div class="q"><div class="qhead"><span class="ql">'+esc(q.label)+"</span>"
+    + '<span class="qchip">'+q.marks+" "+esc(u.marks)+"</span>"
+    + '<span class="qchip">'+esc(q.answer_lang==="en"?u.ansEn:u.ansZh)+"</span>";
+  if(q.word_count) h += '<span class="qchip">'+esc(u.wordReq)+"："+esc(q.word_count)+"</span>";
+  h += "</div>";
+  const zh = S.lang==="trad" ? q.text_trad : q.text_simp;
+  if(zh) h += '<p class="qtext">'+esc(zh)+"</p>";
+  if(q.text_en) h += '<p class="'+(zh?"qen":"qtext")+'">'+esc(q.text_en)+"</p>";
+  if(q.meta) h += '<p class="meta">'+esc(q.meta)+"</p>";
+  if(q.sub_parts) h += "<ul>"+q.sub_parts.map(p=>"<li>"+esc(p)+"</li>").join("")+"</ul>";
+  if(q.table) h += "<table><tr>"+q.table.columns.map(c=>"<th>"+esc(c)+"</th>").join("")+"</tr>"
+    + q.table.rows.map(r=>"<tr>"+r.map(c=>"<td>"+esc(c)+"</td>").join("")+"</tr>").join("")+"</table>";
+  if(q.image) h += imageHTML(q.image);
+  if(q.image_note) h += '<div class="imagenote"><strong>'+esc(u.imageNote)+"：</strong>"+esc(q.image_note)+"</div>";
+  h += answerHTML(q);
+  return h+"</div>";
+}
+function topHTML(){
+  const u = T();
+  return '<div class="brand"><h1>'+esc(u.title)+" · "+esc(u.tracks[TRACK])+'</h1><div class="sub">'
+    + esc(u.trackFull[TRACK])+" · "+esc(u.sub)+"</div></div>"
+    + '<div class="topright"><div class="seg">'
+    + '<button class="'+(S.lang==="trad"?"on":"")+'" data-act="lang" data-v="trad">繁</button>'
+    + '<button class="'+(S.lang==="simp"?"on":"")+'" data-act="lang" data-v="simp">简</button>'
+    + "</div></div>";
+}
+function sideHTML(){
+  const u = T();
+  return "<h3>"+esc(u.yearsTitle)+"</h3><div class=\"list\">"
+    + DATA.map(p=>'<button class="item'+(p.year===S.year?" on":"")
+        +'" data-act="year" data-v="'+p.year+'"><span class="y">'+p.year+" "+esc(u.past)+'</span><br>'
+        + '<span class="m">'+esc(u.total)+" "+p.total_marks+" "+esc(u.marks)+"</span></button>").join("")
+    + '</div><p class="note">'+esc(u.foot2)+"</p>";
+}
+function panelHTML(){
+  const u = T(), p = paper();
+  const ansPdf = asset("pdf/"+p.track+"-"+p.year+"-answers-"+S.lang+".pdf");
+  let h = '<div class="phead"><div><h2>'+p.year+" · "+esc(u.tracks[p.track])+"</h2>"
+    + '<div class="chips"><span class="chip">'+esc(u.past)+'</span><span class="chip">'+p.year+"</span>"
+    + '<span class="chip">'+esc(u.total)+" "+p.total_marks+" "+esc(u.marks)+"</span>"
+    + '<span class="chip">'+esc(u.timing)+"</span>"
+    + (p.exam_date?'<span class="chip">'+esc(u.examDate)+"："+esc(p.exam_date)+"</span>":"")
+    + "</div></div>"
+    + '<div class="tools">'
+    + '<a class="btn" href="'+esc(p.sources.exam_pdf_url)+'" target="_blank" rel="noopener" download>'+esc(u.dlStudent)+"</a>"
+    + '<a class="btn g" href="'+esc(ansPdf)+'" download>'+esc(u.dlAnswers)+"</a>"
+    + '<button class="btn g'+(S.teacher?" on":"")+'" data-act="teacher" aria-pressed="'+S.teacher+'">'
+    + esc(S.teacher?u.teacherOn:u.teacherOff)+"</button>"
+    + '<button class="btn g" data-act="fs-" aria-label="A-">A−</button>'
+    + '<button class="btn g" data-act="fs+" aria-label="A+">A+</button>'
+    + "</div></div>";
+  if(S.teacher) h += '<div class="teacherbar">'+esc(u.teacherBar)+"</div>";
+  h += '<div class="qs" style="--fs:'+S.fs+'rem">';
+  for(const sec of p.sections){
+    h += '<section class="blk"><h3>'+esc(sec.title)+' <span class="sm">（'+sec.marks+" "+esc(u.marks)
+      + (sec.choose_one?" · "+esc(u.chooseOne):"")+"）</span></h3>";
+    if(sec.instructions) h += '<p class="instr">'+esc(sec.instructions)+"</p>";
+    for(const t of sec.texts) h += textHTML(t);
+    for(const q of sec.questions) h += questionHTML(q);
+    if(S.teacher && sec.criteria && sec.criteria.length)
+      h += '<div class="criteria"><h5>'+esc(u.criteria)+"</h5><ul>"
+        + sec.criteria.map(c=>"<li>"+esc(c)+"</li>").join("")+"</ul></div>";
+    h += "</section>";
+  }
+  h += "</div>";
+  const links = [];
+  if(p.sources.index_url) links.push([u.index,p.sources.index_url]);
+  if(p.sources.exam_pdf_url) links.push([u.examPdf,p.sources.exam_pdf_url]);
+  if(p.sources.audio_url) links.push([u.audioZip,p.sources.audio_url]);
+  if(p.sources.report_url) links.push([u.report,p.sources.report_url]);
+  h += '<footer class="foot"><div><strong>'+esc(u.official)+"（"+p.year+" "+esc(u.tracks[p.track])+"）</strong></div>"
+    + '<div class="links">'+links.map(l=>'<a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+"</a>").join("")+"</div>"
+    + "<div>"+esc(u.foot1)+"</div><div>"+esc(u.foot2)+"</div>"
+    + '<div class="copyright">Shelleytaiwan 製作 · 2027 · 請勿商用</div></footer>';
+  return h;
+}
+function render(){
+  document.documentElement.lang = S.lang==="trad" ? "zh-Hant" : "zh-Hans";
+  document.title = T().title+" · "+T().tracks[TRACK];
+  document.getElementById("top").innerHTML = topHTML();
+  document.getElementById("side").innerHTML = sideHTML();
+  document.getElementById("panel").innerHTML = panelHTML();
+  save();
+}
+if(typeof document !== "undefined" && document.getElementById){
+  document.addEventListener("click", function(ev){
+    const el = ev.target.closest ? ev.target.closest("[data-act]") : null;
+    if(!el) return;
+    const act = el.getAttribute("data-act"), v = el.getAttribute("data-v");
+    if(act==="year"){ S.year=v; }
+    else if(act==="lang"){ S.lang=v; }
+    else if(act==="teacher"){ S.teacher=!S.teacher; }
+    else if(act==="fs-"){ S.fs=Math.max(0.85, Math.round((S.fs-0.1)*100)/100); }
+    else if(act==="fs+"){ S.fs=Math.min(1.6, Math.round((S.fs+0.1)*100)/100); }
+    else return;
+    render();
+    if(act==="year") window.scrollTo(0,0);
+  });
+  render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VCE 中文考古題測驗 · CFL 第一語言</title>
+<style>
+:root{
+--ink:#1f2937;--muted:#6b7280;--line:#d6d3cd;--accent:#9a4a1c;--accent2:#f3e8dc;
+--bg:#f6f2eb;--card:#fff;--soft:#fbf8f3;--key:#c2410c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"PingFang TC","PingFang SC","Noto Sans TC","Noto Sans SC","Microsoft JhengHei",sans-serif;
+line-height:1.75}
+a{color:var(--accent)}
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);
+padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.brand h1{margin:0;font-size:1.35rem;line-height:1.3}
+.brand .sub{color:var(--muted);font-size:.85rem}
+.topright{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;
+padding:6px 14px;font-size:.95rem;cursor:pointer;font-family:inherit}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:var(--soft);padding:6px 14px;cursor:pointer;font-family:inherit;font-size:.95rem;color:var(--ink)}
+.seg button.on{background:var(--accent);color:#fff;font-weight:700}
+.main{max-width:1200px;margin:0 auto;padding:18px;display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+.side{position:sticky;top:86px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.side h3{margin:2px 0 10px;font-size:1rem;color:var(--accent)}
+.item{display:block;width:100%;text-align:left;border:1px solid var(--line);border-left:4px solid var(--accent);
+background:var(--soft);border-radius:8px;padding:10px 12px;margin:0 0 10px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.item .y{font-size:1.15rem;font-weight:700}
+.item .m{color:var(--muted);font-size:.85rem}
+.item.on{outline:2px solid var(--accent);background:var(--accent2)}
+.side .note{color:var(--muted);font-size:.8rem;line-height:1.6}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;min-width:0}
+.phead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;
+border-bottom:2px solid var(--accent);padding-bottom:12px;margin-bottom:14px}
+.phead h2{margin:0 0 8px;font-size:1.4rem;line-height:1.35}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--accent2);color:var(--accent);border-radius:999px;padding:2px 11px;font-size:.85rem;font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;
+padding:7px 14px;font-size:.92rem;cursor:pointer;font-family:inherit;text-decoration:none;line-height:1.4}
+.btn.g{background:#fff;color:var(--accent)}
+.btn.on{background:#7c2d12;border-color:#7c2d12;color:#fff}
+.teacherbar{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:8px;padding:9px 13px;margin:0 0 14px;font-size:.92rem}
+.qs{font-size:var(--fs,1rem)}
+.qs p,.qs li{overflow-wrap:break-word}
+.q{overflow-x:auto}
+section.blk{margin:0 0 26px}
+section.blk>h3{font-size:1.12em;margin:0 0 6px;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:4px}
+section.blk>h3 .sm{color:var(--muted);font-size:.82em;font-weight:600}
+.instr{color:var(--muted);font-size:.92em;margin:6px 0 12px}
+.textcard{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 14px}
+.textcard h4{margin:0 0 8px;font-size:1em}
+.textcard p{margin:0 0 10px;overflow-wrap:break-word}
+.gloss{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gloss span{background:var(--accent2);border-radius:6px;padding:1px 9px;font-size:.85em;color:var(--accent)}
+.audiobox{background:#fff;border:1px dashed var(--accent);border-radius:10px;padding:12px 16px;margin:8px 0}
+.audiobox audio{width:100%;max-width:560px;display:block;margin:6px 0}
+.audiobox .hint{color:var(--muted);font-size:.88em}
+figure.stim{margin:10px 0;text-align:center}
+figure.stim img{max-width:100%;max-height:480px;border:1px solid var(--line);border-radius:8px}
+figure.stim figcaption{color:var(--muted);font-size:.85em;margin-top:4px}
+.imagenote{background:var(--accent2);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:.92em}
+.q{margin:0 0 18px;padding:0 0 4px}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 4px}
+.qhead .ql{font-weight:700}
+.qchip{background:var(--soft);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:0 10px;font-size:.82em}
+.q .qtext{margin:2px 0}
+.q .qen{margin:2px 0;color:var(--muted);font-size:.94em}
+.q .meta{color:var(--muted);font-size:.88em;margin:2px 0}
+.q table{border-collapse:collapse;margin:8px 0}
+.q th,.q td{border:1px solid var(--line);padding:4px 14px;text-align:left}
+.answer{border-left:4px solid var(--key);background:#fff7ed;border-radius:0 8px 8px 0;padding:10px 16px;margin:10px 0 4px;color:var(--key)}
+.answer h5{margin:0 0 6px;font-size:.95em}
+.answer ul{margin:0;padding-left:1.3em}
+.answer p{margin:6px 0}
+.answer .src{font-size:.82em;opacity:.85}
+.criteria{border-left:4px solid var(--key);background:#fff7ed;border-radius:0 8px 8px 0;padding:10px 16px;margin:12px 0;color:var(--key);font-size:.94em}
+.criteria h5{margin:0 0 6px}
+.criteria ul{margin:0;padding-left:1.3em}
+.foot{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;color:var(--muted);font-size:.88rem}
+.foot .links{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0}
+.copyright{text-align:center;margin-top:18px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media (max-width:900px){
+.main{grid-template-columns:1fr;padding:12px}
+.side{position:static}
+.side .list{display:flex;gap:10px;overflow-x:auto;padding-bottom:2px}
+.item{flex:0 0 auto;width:auto;min-width:128px;margin:0}
+.panel{padding:16px 14px}
+.top{position:static}
+}
+@media print{
+.top,.side,.tools{display:none}
+body{background:#fff}
+.main{display:block;padding:0}
+.panel{border:0}
+}
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<div class="main">
+<aside class="side" id="side"></aside>
+<section class="panel" id="panel"></section>
+</div>
+<script src="assets/audio-cfl-cfl-2023-text1b-mp3.js"></script>
+<script src="assets/audio-cfl-cfl-2023-text2b-mp3.js"></script>
+<script src="assets/audio-cfl-cfl-2024-text1b-mp3.js"></script>
+<script src="assets/audio-cfl-cfl-2024-text2b-mp3.js"></script>
+<script src="assets/audio-cfl-cfl-2025-text1b-mp3.js"></script>
+<script src="assets/audio-cfl-cfl-2025-text2b-mp3.js"></script>
+<script src="assets/images-cfl-2023-q4-jpg.js"></script>
+<script src="assets/images-cfl-2025-text2a-jpg.js"></script>
+<script src="assets/pdf-cfl-2023-answers-simp-pdf.js"></script>
+<script src="assets/pdf-cfl-2023-answers-trad-pdf.js"></script>
+<script src="assets/pdf-cfl-2024-answers-simp-pdf.js"></script>
+<script src="assets/pdf-cfl-2024-answers-trad-pdf.js"></script>
+<script src="assets/pdf-cfl-2025-answers-simp-pdf.js"></script>
+<script src="assets/pdf-cfl-2025-answers-trad-pdf.js"></script>
+<script>
+function asset(p){return (window.VCE_ASSETS||{})[p]||p;}
+"use strict";
+const TRACK = "cfl";
+/* 本級別試卷陣列：日後加新年份，在此陣列加一筆（build_deliver.py 由 data/cfl.json 生成） */
+const DATA = [{"track":"cfl","year":"2025","exam_date":"Thursday 30 October 2025","total_marks":65,"sections":[{"title":"Section 1 – Reading, listening and responding","marks":20,"instructions":"This section consists of a reading text, Text 1A, and a related listening text, Text 1B. Text 1B will be played twice, with a short break between each playing. You may make notes in the space provided at any time. These notes will not be assessed. Answer the questions in CHINESE. Questions may relate to either Text 1A or Text 1B, or to both texts. Your responses must be based on the texts.","texts":[{"label":"Text 1A","body_trad":"收件人: inputrobot@sina.com.cn\n發件人: inputrobot.designer@sina.com.cn\n主题: 最後的寄語\n\n中文輸入法機器人:\n你好！\n作為你的設計師，我明天就要退休了。離別之際，想跟你聊聊。\n\n二十世紀七、八十年代，隨著中國計算機技術的飛速發展，漢字輸入成為了亟待解決的問題。我和我的團隊經過長時間的研究和實踐，創造出了你——第一代中文輸入法機器人。你的誕生，讓打字像寫字一樣便捷。人們不用刻意看鍵盤，就可以直接盲打，所以你一經推出就受到了廣泛的關注和認可。\n\n你的成長經歷了多個版本的疊代和優化。雖然你表現優異，很早便得到了海內外的認可，但那時的你仍存在一些不足，比如過於專業化、用户需要花大量精力學習如何使用字形輸入等。於是在二十世紀九十年代初期，你擁有一種新功能。這使人們可以直接用拼音輸入漢字，不再需要記住字形編碼，中文電腦用户如獲至寶！\n\n隨著人工智能的廣泛運用，你變得更加複雜，如此迅猛的發展恐怕會令一些年長者望而卻步。不過，現在新增的語音輸入功能，以及以後可能會廣泛普及的腦電波輸入法，能夠幫助解決這個問題。\n\n希望你再創輝煌。\n\n你的設計師","body_simp":"收件人: inputrobot@sina.com.cn\n发件人: inputrobot.designer@sina.com.cn\n主题: 最后的寄语\n\n中文输入法机器人:\n你好！\n作为你的设计师，我明天就要退休了。离别之际，想跟你聊聊。\n\n二十世纪七、八十年代，随着中国计算机技术的飞速发展，汉字输入成为了亟待解决的问题。我和我的团队经过长时间的研究和实践，创造出了你——第一代中文输入法机器人。你的诞生，让打字像写字一样便捷。人们不用刻意看键盘，就可以直接盲打，所以你一经推出就受到了广泛的关注和认可。\n\n你的成长经历了多个版本的迭代和优化。虽然你表现优异，很早便得到了海内外的认可，但那时的你仍存在一些不足，比如过于专业化、用户需要花大量精力学习如何使用字形输入等。于是在二十世纪九十年代初期，你拥有了一种新功能。这使人们可以直接用拼音输入汉字，不再需要记住字形编码，中文电脑用户如获至宝！\n\n随着人工智能的广泛运用，你变得更加复杂，如此迅猛的发展恐怕会令一些年长者望而却步。不过，现在新增的语音输入功能，以及以后可能会广泛普及的脑电波输入法，能够帮助解决这个问题。\n\n希望你再创辉煌。\n\n你的设计师","listening":false},{"label":"Text 1B (listening)","body_trad":null,"body_simp":null,"listening":true,"audio":"audio/cfl/cfl-2025-text1b.mp3"}],"questions":[{"label":"Question 1a","marks":2,"answer_lang":"zh","text_en":null,"text_trad":"根據郵件，第一代中文輸入法機器人有什麼優點？","text_simp":"根据邮件，第一代中文输入法机器人有什么优点？","answer":{"points":["让打字像写字一样便捷","人们不用刻意看键盘，就可以直接盲打"]}},{"label":"Question 1b","marks":4,"answer_lang":"zh","text_en":null,"text_trad":"根據對話，從古到今漢字的書寫載體有哪些變化？","text_simp":"根据对话，从古到今汉字的书写载体有哪些变化？","answer":{"points":["汉字最初是刻在龟甲、兽骨上的","后来，人们将汉字一笔一划写在竹简和布帛上","纸张出现后，人们将汉字写在纸张上","如今，这种载体变成了通过中文输入法形成的数字化字符（键盘打字/电脑输入）"]}},{"label":"Question 1c","marks":6,"answer_lang":"zh","text_en":null,"text_trad":"根據所給材料，舉例說明人工智能在中文輸入法中的應用。","text_simp":"根据所给材料，举例说明人工智能在中文输入法中的应用。","answer":{"points":["有的输入法还能实现语音输入 (1A)","更高水平的输入法：脑电波输入法 (1A)","比如：当用户用输入法描述天气的时候，提供相应的描述天气的好词好句 (1B)","有的输入法还能应用自然语言处理技术，感知用户想要表达的内容或用词用语习惯，进而提供一些文案（或推荐词组、短语或句子）(1B)","有的输入法还添加了文字转图片功能 (1B)","有的甚至有转视频功能，能够全方位、多维度地表达用户所想 (1B)"]}},{"label":"Question 1d","marks":8,"answer_lang":"zh","text_en":null,"text_trad":"總結中文輸入法發展過程中人們產生的擔憂。","text_simp":"总结中文输入法发展过程中人们产生的担忧。","answer":{"points":["过于专业化、用户需要花大量精力学习","日趋复杂和智能化会让一些年长者望而却步","由于输入法能够根据在用户输入的字，生成表情包或图片，长此以往可能会削弱用户的文字表达能力","输入法可以感知用户所想所说，并提供建议，可能会左右用户的表达意图","用户的所感所想可能非常复杂，输入法未必能准确洞察用户真正的表达意图","语音输入可能存在个人隐私以及信息安全性隐患","比如，在公共场所进行语音输入时，语音输入的内容很可能会被其他人听到"]}}],"criteria":["the capacity to understand general and specific aspects of texts","the capacity to identify and integrate relevant information and ideas from the texts","the capacity to convey information accurately and appropriately"]},{"title":"Section 2 – Reading, listening and creating text","marks":20,"instructions":"This section consists of a reading text, Text 2A, and a related listening text, Text 2B. You have three minutes to read Text 2A. At the end of the three minutes, Text 2B, the listening text, will be played twice. There will be a short break between each playing. You may make notes in the space provided at any time. These notes will not be assessed. Answer the question in approximately 400 characters in CHINESE. Your response must be based on both texts.","texts":[{"label":"Text 2A","body_trad":"澳大利亞的體育教育與文化\n小李\n\n澳大利亞在將體育和教育結合方面成就頗豐。以維多利亞州為例，早在二十世紀初，維州的私校體育聯盟就成立了。之後，維州天主教學校體育協會、維州公立學校體育協會等相繼成立。澳大利亞的學校和體育聯盟攜手為學生開設了豐富多彩的運動項目，很多年輕人也得益於這樣的氛圍和條件，從學生時代就開始了自己的職業運動生涯。澳大利亞的體育聯盟不僅在本土開花，在海外也碩果纍纍，例如，澳大利亞澳式足球聯盟就曾去中國招收、培養澳式足球運動員。這不僅為個體提供了更廣闊的職業舞臺，也加強了國與國之間的文化交流與理解。\n\n\n在澳大利亞，成功的體育明星構築了獨特的體育英雄文化。墨爾本的一座球館就是以一代網球名將羅德 .拉沃爾(Rod Laver)命名的。羅德 .拉沃爾出生於普通家庭，沒有接受過精英訓練，卻憑借著自己的堅韌成為了世界頂級球手，如同希臘神話中凡人出生卻能戰勝神祇的奧德修斯一般，成為了澳大利亞人的偶像和驕傲。\n\n澳大利亞的學校之所以如此重視體育，也是因為它們深刻理解體育帶來的影響。運動能夠幫助學習者提升專注力、培養積極心態、調節焦慮情緒等。總而言之，運動不僅能鍛煉身體，也能鍛煉和改造大腦。","body_simp":"澳大利亚的体育教育与文化\n小李\n\n澳大利亚在将体育和教育结合方面成就颇丰。以维多利亚州为例，早在二十世纪初，维州的私校体育联盟就成立了。之后，维州天主教学校体育协会、维州公立学校体育协会等相继成立。澳大利亚的学校和体育联盟携手为学生开设了丰富多彩的运动项目，很多年轻人也得益于这样的氛围和条件，从学生时代就开始了自己的职业运动生涯。澳大利亚的体育联盟不仅在本土开花，在海外也硕果累累，例如，澳大利亚澳式足球联盟就曾去中国招收、培养澳式足球运动员。这不仅为个体提供了更广阔的职业舞台，也加强了国与国之间的文化交流与理解。\n\n\n在澳大利亚，成功的体育明星构筑了独特的体育英雄文化。墨尔本的一座球馆就是以一代网球名将罗德 .拉沃尔(Rod Laver)命名的。罗德 .拉沃尔出生于普通家庭，没有接受过精英训练，却凭借着自己的坚韧成为了世界顶级球手，如同希腊神话中凡人出生却能战胜神祇的奥德修斯一般，成为了澳大利亚人的偶像和骄傲。\n\n澳大利亚的学校之所以如此重视体育，也是因为它们深刻理解体育带来的影响。运动能够帮助学习者提升专注力、培养积极心态、调节焦虑情绪等。总而言之，运动不仅能锻炼身体，也能锻炼和改造大脑。","listening":false,"image":{"src":"images/cfl-2025-text2a.jpg","credit":"仿作示意圖","description":"Australian school students of diverse backgrounds playing Australian rules football."}},{"label":"Text 2B (listening)","body_trad":null,"body_simp":null,"listening":true,"audio":"audio/cfl/cfl-2025-text2b.mp3"}],"questions":[{"label":"Question 2","marks":20,"answer_lang":"zh","text_en":null,"text_trad":"你是澳大利亞一所中學的華人留學生協會主席，受邀在即將到來的留學生大會上發言。寫一篇演講稿，呼籲所有華人留學生踴躍參與澳大利亞的體育活動。","text_simp":"你是澳大利亚一所中学的华人留学生协会主席，受邀在即将到来的留学生大会上发言。写一篇演讲稿，呼吁所有华人留学生踊跃参与澳大利亚的体育活动。","answer":{"points":["澳大利亚的学校和体育联盟携手为学生开设了丰富多彩的运动项目，很多年轻人得益于这样的氛围和条件，从学生时代就开始了自己的职业运动生涯，为个体提供了更广阔的职业舞台","例子：维州私校体育联盟等","增进国家之间的文化理解，Image：澳式足球图片中来自不同文化背景的人","成功的体育明星构筑了独特的体育英雄文化，罗德.拉沃尔 (Rod Laver) 的坚韧让他成为了澳大利亚人的偶像和骄傲","运动能够帮助学习者提升专注力、培养积极心态、调节焦虑情绪","体育运动容易拉近人与人之间的距离，只要聊体育，就能有一场火热的对话","运动渗透在澳大利亚人生活的方方面面，是家人、朋友的共同回忆，也是维系关系的纽带","澳式足球还借鉴了澳大利亚原住民的传统游戏和舞蹈。不论来自什么文化背景，一场足球比赛，就能让大家成为朋友","澳式足球已经有160多年的历史，澳式足球和维多利亚州以及墨尔本颇有渊源。历史上的第一场澳式足球比赛是1858年在两所墨尔本学校球队之间进行的；一年后，第一份澳式足球比赛规则也是在墨尔本起草的；1877年，澳式足球的第一个联盟也诞生于维多利亚州","例子：每周我们一家人要么坐在电视前看比赛，要么一起去球场为自己支持的球队呐喊助威。我的第一个足球，是5岁生日时爷爷送我的。我依然记得我第一次在校队比赛中进球，队友和教练高举着双手欢呼的情景。Or: 一个大人正在教孩子冲浪，孩子趴在板上，翻滚的浪头来时，大人开始提示孩子奋力划水。白浪乍起，孩子一跃站立在板上，踏浪而行。周围的人都不禁鼓起掌来"],"task":"Text type: speech script；Writing style: persuasive；Audience: student assembly attendees (overseas students)；Purpose: to persuade Chinese students from overseas to actively participate in sports activities in Australia（約400字，內容須來自兩篇文本）"},"word_count":"approximately 400 characters"}],"criteria":["the capacity to identify, integrate and synthesise relevant information and ideas from the texts","appropriateness of structure and sequence","accuracy, range and appropriateness of vocabulary and grammar (including punctuation and, where relevant, script)"]},{"title":"Section 3 – Writing in Chinese","marks":25,"instructions":"Answer one question in approximately 600 characters in CHINESE. Space is provided on the following page to make notes. These notes will not be assessed.","texts":[],"questions":[{"label":"Question 3","marks":25,"answer_lang":"zh","text_en":null,"text_trad":"俗話說“勿以善小而不為”。你是一個熱衷公益的中學生，最近剛剛參加了一個以“校服循環利用”為主題的志願者活動。寫一篇日記，記錄這一次的志願者經歷和體會。","text_simp":"俗话说“勿以善小而不为”。你是一个热衷公益的中学生，最近刚刚参加了一个以“校服循环利用”为主题的志愿者活动。写一篇日记，记录这一次的志愿者经历和体会。","answer":{"points":["demonstrate an understanding of and address the requirements of the task","demonstrate a clear structure that meets the requirements of the writing style and text type","be rich in content and include depth and breadth","include key elements: school uniform recycling, volunteer activities","focus on experience and thoughts, relating to the idea ‘Do not skip even a small good deed’","use language that meets the linguistic requirements of personal writing"],"task":"Text type: diary entry；Writing style: personal；Audience: self；Purpose: record experience and thoughts of volunteering in an activity that focused on the ‘reusing of school uniforms’"},"word_count":"approximately 600 characters"},{"label":"Question 4","marks":25,"answer_lang":"zh","text_en":null,"text_trad":"最近，你觀察到三、五分鐘一集的網絡短劇盛行於各大短視頻平臺。給校報寫一篇文章，評估網絡短劇對社會產生的正負面影響。","text_simp":"最近，你观察到三、五分钟一集的网络短剧盛行于各大短视频平台。给校报写一篇文章，评估网络短剧对社会产生的正负面影响。","answer":{"points":["demonstrate an understanding of and address the requirements of the task","demonstrate a clear structure that meets the requirements of the writing style and text type","be rich in content and include depth and breadth","include the key elements: three- or five-minute web dramas and their impact on society","focus on the positive and negative impact on the society","use language that meets the linguistic requirements of evaluative writing"],"task":"Text type: article；Writing style: evaluative；Audience: school newsletter readers；Purpose: to evaluate the positive and negative impact of three- or five-minute web dramas on society"},"word_count":"approximately 600 characters"}],"choose_one":true,"criteria":["relevance, breadth and depth of content","appropriateness of structure and sequence","accuracy of vocabulary and grammar (including punctuation and, where relevant, script)","range and appropriateness of vocabulary and grammar"]}],"sources":{"index_url":null,"exam_pdf_url":"https://vcaatestenvprod.prod.acquia-sites.com/sites/default/files/2026-01/2025-ChineseFL_0.pdf","audio_url":"https://vcaatestenvprod.prod.acquia-sites.com/sites/default/files/2025-12/2025ChineseFL.zip","report_url":"https://vcaatestenvprod.prod.acquia-sites.com/sites/default/files/2026-02/2025ChineseFLwritten-report.docx"}},{"track":"cfl","year":"2024","exam_date":"Wednesday 30 October 2024","total_marks":65,"sections":[{"title":"Section 1 – Reading, listening and responding","marks":20,"instructions":"This section consists of a reading text, Text 1A, and a related listening text, Text 1B. Text 1B will be played twice, with a short break between each playing. You may make notes in the space provided at any time. These notes will not be assessed. Answer the questions in CHINESE. Questions may relate to either Text 1A or Text 1B, or to both texts. Your responses must be based on the texts.","texts":[{"label":"Text 1A","body_trad":"中國書法史燦若星河，各朝各代涌現出的書法巨匠和作品跨越千年仍不褪色，成為了寶貴的文物以及精神財富。不論是臨池學書，洗滌練字布帛而將整個池水染黑的東漢書法家張芝，還是通過觀摩擔夫爭道而體會出書法布局的唐代“狂草”張旭，亦或是師拜無臂叟，虛心請教的柳公權，都在向人們揭示着書法的真諦。而在被譽為“楷書四大家”之一的顏真卿身上，人們更是體會到何謂“见字如见人”。\n\n顏真卿的楷書方正雄渾、工整得體。他常以逆鋒起筆、中鋒行筆、回鋒收筆。圓厚質樸的線條中暗藏鋒芒，這也是顏真卿自身人格的真實寫照。他在奸佞環伺中敢發諍言、強敵當前時力挽狂瀾、官名利誘時嚴正守心，後世文人對他推崇備至。而有血有肉的顏真卿在《祭侄文稿》中展示出了另一面，他以高超的書法技藝以及一份質樸的真情造就了“天下第二行書”。\n\n[圖片：顏真卿《祭侄文稿》字帖局部]\n摘自顏真卿《祭侄文稿》\nAdapted from: https://www.sohu.com/a/537741054_121124718\n\n這幅字稿内容充沛，從細數愛侄美好品德和生前事迹，轉入悲嘆安史之亂讓一個本有大好前程的年輕生命戛然而止。而顏真卿之所以能夠在筆走龍蛇間精準地傳情達意，得益於他扎實的書法功底。他自幼家貧，卻不墜青雲之志，即使只能用黃泥習字，也不被環境所拘，終成一代書法大家。","body_simp":"中国书法史灿若星河，各朝各代涌现出的书法巨匠和作品跨越千年仍不褪色，成为了宝贵的文物以及精神财富。不论是临池学书，洗涤练字布帛而将整个池水染黑的东汉书法家张芝，还是通过观摩担夫争道而体会出书法布局的唐代“狂草”张旭，亦或是师拜无臂叟，虚心请教的柳公权，都在向人们揭示着书法的真谛。而在被誉为“楷书四大家”之一的颜真卿身上，人们更是体会到何谓“见字如见人”。\n\n颜真卿的楷书方正雄浑、工整得体。他常以逆锋起笔、中锋行笔、回锋收笔。圆厚质朴的线条中暗藏锋芒，这也是颜真卿自身人格的真实写照。他在奸佞环伺中敢发诤言、强敌当前时力挽狂澜、官名利诱时严正守心，后世文人对他推崇备至。而有血有肉的颜真卿在《祭侄文稿》中展示出了另一面，他以高超的书法技艺以及一份质朴的真情造就了“天下第二行书”。\n\n[图片：颜真卿《祭侄文稿》字帖局部]\n摘自颜真卿《祭侄文稿》\nAdapted from: https://www.sohu.com/a/537741054_121124718\n\n这幅字稿内容充沛，从细数爱侄美好品德和生前事迹，转入悲叹安史之乱让一个本有大好前程的年轻生命戛然而止。而颜真卿之所以能够在笔走龙蛇间精准地传情达意，得益于他扎实的书法功底。他自幼家贫，却不坠青云之志，即使只能用黄泥习字，也不被环境所拘，终成一代书法大家。","listening":false},{"label":"Text 1B (listening)","body_trad":null,"body_simp":null,"listening":true,"audio":"audio/cfl/cfl-2024-text1b.mp3"}],"questions":[{"label":"Question 1a","marks":4,"answer_lang":"zh","text_en":null,"text_trad":"運用文中所給例子說明學好書法需要具備哪四種品質。","text_simp":"运用文中所给例子说明学好书法需要具备哪四种品质。","answer":{"points":["勤学苦练：东汉书法家张芝临池学书，洗涤练字布帛而将整个池水染黑","善于观察感悟：唐代“狂草”书法家张旭通过观摩担夫争道而体会出书法布局","虚心求教：柳公权师拜无臂叟","不为逆境所拘：颜真卿自幼家贫，即使只能用黄泥习字，却不坠青云之志，打下扎实功底，终成一代书法大家"]}},{"label":"Question 1b","marks":3,"answer_lang":"zh","text_en":null,"text_trad":"為什麼說話者認為留學生參與大學組建的多元文化社團很重要?","text_simp":"为什么说话者认为留学生参与大学组建的多元文化社团很重要?","answer":{"points":["留学生们：可以得到新的启发，可以从一个全新的角度继续学习体验并传承自己的传统文化","因为留学生在本国学习文化时总有一种“不识庐山真面目，只缘身在此山中”的感觉","可以成为具有海纳百川有容乃大品质的全球公民，因为多元文化社团提供了多种文化交汇的平台"]}},{"label":"Question 1c","marks":6,"answer_lang":"zh","text_en":null,"text_trad":"請從三個方面總結《祭侄文稿》和《蘭亭集序》的相似之處。","text_simp":"请从三个方面总结《祭侄文稿》和《兰亭集序》的相似之处。","answer":{"points":["情感的自然流露：《祭侄文稿》体现了颜真卿的一腔悲痛，人们在墨迹斑斑的《祭侄文稿》中看到血泪斑斑的家国历史（来自图片---字帖上的涂改是情绪的展现即可）；《兰亭集序》是王羲之兴之所至，即兴之作，表达人生意义的思考","内容饱满：《祭侄文稿》内容充沛，从细数爱侄美好品德和生前事迹，转入悲叹安史之乱让一个本有大好前程的年轻生命戛然而止；《兰亭集序》文笔灿烂，描写了文人墨客齐聚一堂修稧诗文的场景","书法技艺：在众多的书法字体中《兰亭集序》《祭侄文稿》都是以行书的流畅一气呵成，列历代书法作品之最，后代无法企及/超越；或《祭侄文稿》行书技法高超，有“天下第二行书”之称；《兰亭集序》书法技艺独步天下，被誉为“天下第一行书”"]}},{"label":"Question 1d","marks":7,"answer_lang":"zh","text_en":null,"text_trad":"人們對於當今書法的價值有哪些不同看法?","text_simp":"人们对于当今书法的价值有哪些不同看法?","answer":{"points":["有人认为练好书法需要经年累月练习雕琢、已经不再适应这个快节奏的时代了；有人认为书法追求平淡天真的美，练习时需要凝神静气，书法能帮助我们感悟宁静致远的境界","历代书法巨匠的作品是宝贵的文物以及精神财富","书法蕴藏了中国的文化和思想，这种艺术形式能陶冶性情、塑造品格","中国人运用黑白线条创造出独特的视觉艺术空间，酣畅淋漓地表达内心的情感和思考","书法内涵丰富：笔法包括逆锋起笔、中锋行笔、回锋收笔；楷体字方正雄浑、工整得体；书写中可以断笔，但气韵相连，一气呵成","书法让人体会“见字如见人”：颜真卿具有代表性，颜体圆厚质朴的线条中暗藏锋芒，这也是颜真卿人格、为人、为官的真实写照；《祭侄文稿》体现了质朴的真情","书法家一笔一划写出的汉字，横竖撇捺之间透出来的都是个性和气质，具有不可复制性；这份独一无二的美感以及趣味是千篇一律的电脑打字永远无法实现的"]}}],"criteria":["the capacity to understand general and specific aspects of texts","the capacity to identify and integrate relevant information and ideas from the texts","the capacity to convey information accurately and appropriately"]},{"title":"Section 2 – Reading, listening and creating text","marks":20,"instructions":"This section consists of a reading text, Text 2A, and a related listening text, Text 2B. You have three minutes to read Text 2A. At the end of the three minutes, Text 2B, the listening text, will be played twice. There will be a short break between each playing. You may make notes in the space provided at any time. These notes will not be assessed. Answer the question in approximately 400 characters in CHINESE. Your response must be based on both texts.","texts":[{"label":"Text 2A","body_trad":"明明：\n十年苦讀日，金榜題名時。今日，在你高中畢業之際，我們贈你熱茶三杯，與你共勉。\n\n想必你聽說過西湖龍井吧。它香氣撲鼻，茶水綠中帶翠。我們贈你龍井，希望你哪怕行至水窮處，也仍然保有盎然的生機。\n\n你還記得爸爸常喝的安溪鐵觀音嗎？它的香氣如梅似蘭。古代文人騷客認為它集山嵐之氣，日月之精為一體。我們贈你鐵觀音，希望你面對紛繁複雜的世界，仍能頂住壓力，正直立身。\n\n當然了，媽媽的最愛是雲南普洱茶。它陳香獨特，滋味醇厚。我們送你普洱茶，希望你能適應當下的快節奏生活，耐受壓力，厚積薄發，就像茶葉經過壓制后釋放出的香氣和味道一樣。\n\n孩子，抗壓力不是天生的，但一旦擁有它，便可成為人生路上的助力。這三杯茶，寄托了我們對你的愛和祝福。書山有路勤為徑，但是再忙也要給自己留一杯茶的時間。\n祝\n一切順利！\n\n爸爸媽媽\n2024年1月1日","body_simp":"明明：\n十年苦读日，金榜题名时。今日，在你高中毕业之际，我们赠你热茶三杯，与你共勉。\n\n想必你听说过西湖龙井吧。它香气扑鼻，茶水绿中带翠。我们赠你龙井，希望你哪怕行至水穷处，也仍然保有盎然的生机。\n\n你还记得爸爸常喝的安溪铁观音吗？它的香气如梅似兰。古代文人骚客认为它集山岚之气，日月之精为一体。我们赠你铁观音，希望你面对纷繁复杂的世界，仍能顶住压力，正直立身。\n\n当然了，妈妈的最爱是云南普洱茶。它陈香独特，滋味醇厚。我们送你普洱茶，希望你能适应当下的快节奏生活，耐受压力，厚积薄发，就像茶叶经过压制后释放出的香气和味道一样。\n\n孩子，抗压力不是天生的，但一旦拥有它，便可成为人生路上的助力。这三杯茶，寄托了我们对你的爱和祝福。书山有路勤为径，但是再忙也要给自己留一杯茶的时间。\n祝\n一切顺利！\n\n爸爸妈妈\n2024年1月1日","listening":false},{"label":"Text 2B (listening)","body_trad":null,"body_simp":null,"listening":true,"audio":"audio/cfl/cfl-2024-text2b.mp3"}],"questions":[{"label":"Question 2","marks":20,"answer_lang":"zh","text_en":null,"text_trad":"你是明明，你看了父母的來信，聽了一期廣播，感觸很深。寫一篇日記，記錄下你的感受。","text_simp":"你是明明，你看了父母的来信，听了一期广播，感触很深。写一篇日记，记录下你的感受。","answer":{"points":["时刻努力，充满热情：哪怕行至水穷处，也仍然保有盎然的生机","学会抗压，调整心态：面对纷繁复杂的世界，仍能顶住压力，正直立身","学会适应，厚积薄发","现实世界的重压和虚拟世界的推送纵横交错，无时无刻不在疯狂挤压心灵空间","本该留给自己的空间被各种信息和情绪占满，身体虽有休憩之地，心灵却无栖息之所","对学业倾注热情，学海无涯，以乐作舟，面对惊涛骇浪，仍能扬帆远航","让心灵注满理解和包容","抗压力：面对外界的压力和挑战，有效地调整心态，克服焦虑，去应对和解决问题","学会屏蔽无用信息，减少互联网的使用，适当放空自己。保持心灵的坚韧与洁净","不论外界如何变化，内心总有一个避风港，面对困境逆境，内心就多了一份底气"],"task":"text type: personal diary entry；kind of writing: personal；audience: self, uses first person；purpose: expressing true personal feelings, reflections, inner-world growth（約400字，內容須來自 Text 2A 父母來信與 Text 2B 廣播）"},"word_count":"approximately 400 characters"}],"criteria":["the capacity to identify, integrate and synthesise relevant information and ideas from the texts","appropriateness of structure and sequence","accuracy, range and appropriateness of vocabulary and grammar (including punctuation and, where relevant, script)"]},{"title":"Section 3 – Writing in Chinese","marks":25,"instructions":"Answer one question in approximately 600 characters in CHINESE. Space is provided on the following page to make notes. These notes will not be assessed.","texts":[],"questions":[{"label":"Question 3","marks":25,"answer_lang":"zh","text_en":null,"text_trad":"你的朋友最近想買一輛車。你們經過研究後發現，無人駕駛汽車已成為備受關注的話題。作為一名中學生，寫一篇博客，評論無人駕駛汽車的利與弊。","text_simp":"你的朋友最近想买一辆车。你们经过研究后发现，无人驾驶汽车已成为备受关注的话题。作为一名中学生，写一篇博客，评论无人驾驶汽车的利与弊。","answer":{"points":["Possible pros: 世界经济转型 // 第三空间的新概念 // 环境：促进节能，减少碳排放 // 为更多的人群提供出行选择，有助高龄人士，残疾人士，弱势群体提高生活质量","Possible cons: 安全隐患：锂电池，方向盘 // 社会风气：攀比之风 // 行业危机 // Ai 衍生的人类危机 // 环境"],"task":"text type: blog；kind of writing: evaluative；audience: blog readers；purpose: to evaluate the pros and cons of self-driving cars"},"word_count":"approximately 600 characters"},{"label":"Question 4","marks":25,"answer_lang":"zh","text_en":null,"text_trad":"近日，一場關於限制產品過度包裝的宣傳活動正在熱烈進行中。給你的校報寫一篇文章，號召全校師生支持這場活動。","text_simp":"近日，一场关于限制产品过度包装的宣传活动正在热烈进行中。给你的校报写一篇文章，号召全校师生支持这场活动。","answer":{"points":["培养社会责任感 // 有利环保 // 有助树立正确的价值观，杜绝攀比的不正之风 // 增加约束 // 从我做起，提出确实可行，行之有效的建议"],"task":"text type: school newsletter article；kind of writing: persuasive；audience: school students and teachers；purpose: to persuade school students and staff to support the campaign（限制產品過度包裝宣傳活動）"},"word_count":"approximately 600 characters"}],"choose_one":true,"criteria":["relevance, breadth and depth of content","appropriateness of structure and sequence","accuracy of vocabulary and grammar (including punctuation and, where relevant, script)","range and appropriateness of vocabulary and grammar"]}],"sources":{"index_url":null,"exam_pdf_url":"https://vcaatestenvprod.prod.acquia-sites.com/sites/default/files/2025-04/2024lang-chineseFL-w_0.pdf","audio_url":"https://vcaatestenvprod.prod.acquia-sites.com/sites/default/files/2025-04/2024ChineseFL.zip","report_url":"https://vcaatestenvprod.prod.acquia-sites.com/sites/default/files/2025-04/2024chineseFL-written-report.docx"}},{"track":"cfl","year":"2023","exam_date":"Thursday 2 November 2023","total_marks":65,"sections":[{"title":"Section 1 – Reading, listening and responding","marks":20,"instructions":"This section consists of a reading text, Text 1A, and a related listening text, Text 1B. Text 1B will be played twice, with a short break between each playing. You may make notes in the space provided at any time. These notes will not be assessed. Answer the questions in CHINESE. Questions may relate to either Text 1A or Text 1B, or to both texts. Your responses must be based on the texts.","texts":[{"label":"Text 1A","body_trad":"《草船借箭》故事賞析\n作者：佚名\n\n荀子《勸學》有雲：“君子生非异也，善假于物也。”這種善于借助外部力量的智慧在《草船借箭》的故事中得到了充分的體現。諸葛亮，篤學加實戰，積累了廣博的知識和智慧，這為他日後能敏銳地捕捉各種力量並借為己用奠定了基礎。面對強大的敵人--曹軍的威脅以及結盟同伴--周瑜因嫉妒而生的刁難，他臨危不懼，先借朋友魯肅之力，得小船、兵士與草垛，後借大霧迷江這一天氣條件以及曹操多疑的心理，命兵士駕船挑釁曹軍。而曹軍果然如他所料，不敢派兵出擊，只得放箭，所放之箭皆射于草垛。諸葛亮就這樣順利地向曹軍借了十萬余支箭，完成了周瑜的任務。之後，諸葛亮得知曹軍將所有戰船都綁在了一起，他就用這借來的箭，再借東風這一天時以及敵軍鐵鎖連環船這一地利，火燒赤壁，大破曹軍。由此可見，諸葛亮在勢單力薄之時，通過善借，擴充實力，實現了目標。","body_simp":"《草船借箭》故事赏析\n作者：佚名\n\n荀子《劝学》有云：“君子生非异也，善假于物也。”这种善于借助外部力量的智慧在《草船借箭》的故事中得到了充分的体现。诸葛亮，笃学加实战，积累了广博的知识和智慧，这为他日后能敏锐地捕捉各种力量并借为己用奠定了基础。面对强大的敌人--曹军的威胁以及结盟同伴--周瑜因嫉妒而生的刁难，他临危不惧，先借朋友鲁肃之力，得小船、兵士与草垛，后借大雾迷江这一天气条件以及曹操多疑的心理，命兵士驾船挑衅曹军。而曹军果然如他所料，不敢派兵出击，只得放箭，所放之箭皆射于草垛。诸葛亮就这样顺利地向曹军借了十万余支箭，完成了周瑜的任务。之后，诸葛亮得知曹军将所有战船都绑在了一起，他就用这借来的箭，再借东风这一天时以及敌军铁锁连环船这一地利，火烧赤壁，大破曹军。由此可见，诸葛亮在势单力薄之时，通过善借，扩充实力，实现了目标。","listening":false},{"label":"Text 1B (listening)","body_trad":null,"body_simp":null,"listening":true,"audio":"audio/cfl/cfl-2023-text1b.mp3"}],"questions":[{"label":"Question 1a","marks":3,"answer_lang":"zh","text_en":null,"text_trad":"在《草船借箭》的故事中，諸葛亮為什麼要善借？","text_simp":"在《草船借箭》的故事中，诸葛亮为什么要善借？","answer":{"points":["诸葛亮当时面对强大的威胁和刁难","诸葛亮自己势单力薄","善借帮助诸葛亮扩充实力，实现目标"]}},{"label":"Question 1b","marks":3,"answer_lang":"zh","text_en":null,"text_trad":"請結合兩個例子解釋王教授為什麼說“盡信書不如無書”。","text_simp":"请结合两个例子解释王教授为什么说“尽信书不如无书”。","answer":{"points":["古今中外的学者们没有“尽信书”，这才让我们的社会在各个领域得以向前发展","不盲听盲从：波兰天文学家哥白尼不盲听当时权威宣扬的“地球处于宇宙中心”学说，提出地球是围绕太阳运动的，实现天文学的根本变革","理性的质疑：中国年轻数学家陈景润通过论文质疑数学前辈华罗庚，指出其理论的不完善之处"]}},{"label":"Question 1c","marks":7,"answer_lang":"zh","text_en":null,"text_trad":"請運用例子解釋說明人們可以善借哪些資源。","text_simp":"请运用例子解释说明人们可以善借哪些资源。","answer":{"points":["万物皆可借，善借人力、外力、局势","人力：一个好汉三个帮，它山之石可以攻玉","借朋友之力：比如诸葛亮借鲁肃之力，甚至可以借敌人的力量：诸葛亮借曹操的箭","外物：向书本借鉴；积累知识，借别人的心理，如诸葛亮借曹操多疑心理来安排作战计划","局势：借有利的局势，借坡下驴，顺水推舟","利用技术向自然界借用资源，比如地热能发电；借助科技的产物，比如手机帮助人们实现“指尖生活”","借天气和地利环境，比如大雾迷江、东风，诸葛亮借铁锁连环船的地利"]}},{"label":"Question 1d","marks":7,"answer_lang":"zh","text_en":null,"text_trad":"要實現善借，人們應該怎樣做?","text_simp":"要实现善借，人们应该怎样做?","answer":{"points":["笃学加实战：卷帙书海，万卷书让我们脑中知天地；躬身实践，万里路帮我们心中有丘壑","拥有广博的知识和智慧以及极高的认知，有助于我们正确地认识人、了解物、理解局势","交万般友、历万种事，把自己放低，谦虚，同时也要临危不惧","要有敏锐的触觉，才能善于发现可借的资源，捕捉各方力量并“借”为己用","在信息大爆炸的时代，人们要学会独立、辩证思考","要掌握原则、目的：不乱借，不可以为达目的不择手段，比如巧取豪夺、剽窃侵用","要掌握尺度：不能过度依赖所借用之物，比如手机依赖症"]}}],"criteria":["the capacity to understand general and specific aspects of texts","the capacity to identify and integrate relevant information and ideas from the texts","the capacity to convey information accurately and appropriately"]},{"title":"Section 2 – Reading, listening and creating text","marks":20,"instructions":"This section consists of a reading text, Text 2A, and a related listening text, Text 2B. You have three minutes to read Text 2A. At the end of the three minutes, Text 2B, the listening text, will be played twice. There will be a short break between each playing. You may make notes in the space provided at any time. These notes will not be assessed. Answer the question in approximately 400 characters in CHINESE. Your response must be based on both texts.","texts":[{"label":"Text 2A","body_trad":"www.blog.com\n小王的博客\n2023年1月1日\n\n淺談人工智能\n小王\n\n最近，人工智能成了街談巷議的熱門話題。早在古希臘神話中，就出現過“人造人”的形象，這反映出人類在早期文明階段複製和模擬自身的夢想，這可能就是人工智能的思想起源了。而真正意義上的人工智能則是在21世紀得到了迅猛的發展。這一時期不僅出現了精確度越來越高的智能翻譯軟件，還誕生了各種機器模型，這些模型高度仿生，也能完成多元複雜的任務。如今更有人工智能語言處理系統，既能模仿真人的語氣和邏輯跟用戶進行即時對話，回答用戶的問題，甚至還能提供解決方案。人工智能的橫空出世，導致社會中行業的結構和性質產生了翻天覆地的變化。\n\n結合大數據和更先進的算法，人工智能正以迅雷不及掩耳之勢進入人們生活的方方面面。它讓一些人感到職業前景、生存空間受到了擠壓。但同時，也有報道稱某公司把人工智能用于招聘，幫助公司更快捷、深入、全面地了解每個應聘者的信息，並迅速地匹配應聘者和相關崗位。此舉使公司實現了部分招聘流程自動化，大大提升了招聘效率。而作為人力資源經理，則利用了自身其它優勢，比如招聘經驗和面試技巧等，與人工智能合作為公司服務。如今，還有不少藝術家通過人工智能來激發自己的創作靈感，進行譜曲、繪畫、詩詞創作等等。總之，在不同的領域，都有人嘗試把人工智能作為輔助工具，結合自身的各種技能，為自己、為他人、為社會服務。\n\n有專家預測，人工智能出現後就業市場的特點在于人類和人工智能的合作，而非競爭。在這樣一個巨變的時代中，學會怎麼和人工智能共處，是每個人都要思考的話題。\n\n點讚：50　轉發：20　評論：4","body_simp":"www.blog.com\n小王的博客\n2023年1月1日\n\n浅谈人工智能\n小王\n\n最近，人工智能成了街谈巷议的热门话题。早在古希腊神话中，就出现过“人造人”的形象，这反映出人类在早期文明阶段复制和模拟自身的梦想，这可能就是人工智能的思想起源了。而真正意义上的人工智能则是在21世纪得到了迅猛的发展。这一时期不仅出现了精确度越来越高的智能翻译软件，还诞生了各种机器模型，这些模型高度仿生，也能完成多元复杂的任务。如今更有人工智能语言处理系统，既能模仿真人的语气和逻辑跟用户进行即时对话，回答用户的问题，甚至还能提供解决方案。人工智能的横空出世，导致社会中行业的结构和性质产生了翻天覆地的变化。\n\n结合大数据和更先进的算法，人工智能正以迅雷不及掩耳之势进入人们生活的方方面面。它让一些人感到职业前景、生存空间受到了挤压。但同时，也有报道称某公司把人工智能用于招聘，帮助公司更快捷、深入、全面地了解每个应聘者的信息，并迅速地匹配应聘者和相关岗位。此举使公司实现了部分招聘流程自动化，大大提升了招聘效率。而作为人力资源经理，则利用了自身其它优势，比如招聘经验和面试技巧等，与人工智能合作为公司服务。如今，还有不少艺术家通过人工智能来激发自己的创作灵感，进行谱曲、绘画、诗词创作等等。总之，在不同的领域，都有人尝试把人工智能作为辅助工具，结合自身的各种技能，为自己、为他人、为社会服务。\n\n有专家预测，人工智能出现后就业市场的特点在于人类和人工智能的合作，而非竞争。在这样一个巨变的时代中，学会怎么和人工智能共处，是每个人都要思考的话题。\n\n点赞：50　转发：20　评论：4","listening":false},{"label":"Text 2B (listening)","body_trad":null,"body_simp":null,"listening":true,"audio":"audio/cfl/cfl-2023-text2b.mp3"}],"questions":[{"label":"Question 2","marks":20,"answer_lang":"zh","text_en":null,"text_trad":"最近人工智能的迅猛發展引起了人們的廣泛關注。作為一名學生記者，請給你們中學的《校報》寫一篇文章，談談人工智能的發展對於學生未來擇業的正負面影響。","text_simp":"最近人工智能的迅猛发展引起了人们的广泛关注。作为一名学生记者，请给你们中学的《校报》写一篇文章，谈谈人工智能的发展对于学生未来择业的正负面影响。","answer":{"points":["人工智能可以复制和模拟自身的功能对未来就业的影响","高级智能的人工智能对将来就业的影响（如能完成多元复杂任务，甚至提供解决方案的翻译、机器模型、语言处理系统）","人工智能导致社会中行业的结构和性质产生了翻天覆地的变化，让一些人感到职业前景、生存空间受到了挤压","人工智能可以成为择业辅助工具，提高效率，人力资源的例子","人工智能出现后就业市场的特点在于人类和人工智能的合作，而非竞争，比如，艺术家","职业规划会越来越难，不少职业极可能在短期内就被人工智能取代，比如电脑编程。很多兼职工作都是机械重复型，或劳动力密集型工作，工作岗位锐减，就连互联网开发这一类相对复杂，或需要基础分析的工作，现在的人工智能模块也能轻松胜任","有需要去学习新知识技能，改变职业规划","人工智能了解人的思维方式，它通过采集分析使用数据，对一个人长处和短处了如指掌，甚至还能提一些恰到好处的就业建议","学习新技能不容易，要开发全面技能，比如创造力、情商和决策力","求职上要拓宽思维，要了解人工智能，学会与人工智能共生"],"task":"text type: newspaper article；kind of writing: evaluative；audience: newspaper readers（給中學校報寫文章，談人工智能發展對學生未來擇業的正負面影響，約400字）"},"word_count":"approximately 400 characters"}],"criteria":["the capacity to identify, integrate and synthesise relevant information and ideas from the texts","appropriateness of structure and sequence","accuracy, range and appropriateness of vocabulary and grammar (including punctuation and, where relevant, script)"]},{"title":"Section 3 – Writing in Chinese","marks":25,"instructions":"Answer one question in approximately 600 characters in CHINESE. Space is provided on the following page to make notes. These notes will not be assessed.","texts":[],"questions":[{"label":"Question 3","marks":25,"answer_lang":"zh","text_en":null,"text_trad":"俗話說：“民以食為天”，食物不僅能滿足人們的生存所需，有時候也能提供精神上的慰藉。請寫一篇日記，回憶對你有特殊意義、撫慰了你身心的一頓飯。","text_simp":"俗话说：“民以食为天”，食物不仅能满足人们的生存所需，有时候也能提供精神上的慰藉。请写一篇日记，回忆对你有特殊意义、抚慰了你身心的一顿饭。","answer":{"points":["content: balancing relief of soul and the significance of a meal; the food not just alleviates hunger but also has special soothing effects","key elements: emotions/feelings, a meal, and a comforted and eased mind","emotions/feelings: worries, concerns, pressures, losses, misunderstanding, setbacks, emotional ups and downs (homesick) etc.","the suffering being mitigated and soothed","language: detailed and reflective on changes in emotions/feelings"],"task":"text type: diary entry；kind of writing: personal；audience: oneself"},"word_count":"approximately 600 characters"},{"label":"Question 4","marks":25,"answer_lang":"zh","text_en":null,"text_trad":"根據以下圖片，給某青少年故事雜誌寫一篇想象故事。","text_simp":"根据以下图片，给某青少年故事杂志写一篇想象故事。","answer":{"points":["creativity and imagination","key elements: creates a strong sense of context and situation (fish, bottle, water); includes descriptions (person, place, emotion, atmosphere); careful control of structure and sequencing to add the overall effect","young adolescent theme possibilities: climate, coming of age, personal growth, relationships with family/friends","language: careful selection of language (adjectives and adverbs or equivalents) to demonstrate the characteristics of imaginative writing style and story text type, and appropriate to the young adolescents audiences"],"task":"text type: story；kind of writing: imaginative；audience: public adolescent readers"},"word_count":"approximately 600 characters","image":{"src":"images/cfl-2023-q4.jpg","credit":"仿作示意圖","description":"A small fish trapped inside a clear plastic bottle half-floating on water."}}],"choose_one":true,"criteria":["relevance, breadth and depth of content","appropriateness of structure and sequence","accuracy of vocabulary and grammar (including punctuation and, where relevant, script)","range and appropriateness of vocabulary and grammar"]}],"sources":{"index_url":null,"exam_pdf_url":"https://www.vcaa.vic.edu.au/sites/default/files/Documents/exams/chinese1st/2023/2023lang-chineseFL-w.pdf","audio_url":"https://www.vcaa.vic.edu.au/sites/default/files/Documents/exams/chinese1st/2023/2023ChineseFL.zip","report_url":"https://www.vcaa.vic.edu.au/sites/default/files/Documents/exams/chinese1st/2023/2023chineseFL-written-report.docx"}}];
+const UI = {
+trad:{title:"VCE 中文考古題測驗",sub:"VCAA 歷屆試題 · 聽力／閱讀／寫作",
+tracks:{cfl:"CFL 第一語言",csla:"CSLA 第二語言進階",csl:"CSL 第二語言"},
+trackFull:{cfl:"Chinese First Language",csla:"Chinese Second Language Advanced",csl:"Chinese Second Language"},
+yearsTitle:"考古題試卷",past:"考古題",total:"總分",marks:"分",timing:"閱讀 15 分鐘 + 作答 2 小時",
+dlStudent:"下載學生題目卷 PDF",dlAnswers:"下載解答 PDF",teacherOn:"教師模式：開",teacherOff:"教師模式：關",
+chooseOne:"選一題作答",ansEn:"用英文作答",ansZh:"用中文作答",wordReq:"字數要求",
+listening:"聽力音檔",playedTwice:"考試時播放兩次，兩次之間有短暫停頓",dlMp3:"下載 mp3",
+noTranscript:"試卷不印聽力稿，請直接聽音檔作答。",gloss:"詞語提示",imageNote:"圖片說明",credit:"仿作示意圖",
+answerTitle:"解答要點（教師模式）",
+teacherBar:"教師模式已開啟：橘字為 VCAA 評分報告的 sample answers／答題要點指示，非完整範文。",
+notes:"評分報告提醒",taskInfo:"題型要求",sample:"高分範例（評分報告原文）",criteria:"評分準則",
+answerSrc:"來源：VCAA 評分報告 sample answers，非完整範文",
+official:"官方連結",index:"VCAA 官方索引",examPdf:"官方試卷 PDF",audioZip:"官方音檔（zip）",report:"評分報告",
+examDate:"考試日期",
+foot1:"本頁試題、音檔與解答要點來自 VCAA 官方考古題與評分報告，整理給學生練習用。",
+foot2:"音檔為 VCAA 官方 mp3，逐文本播放；解答 PDF 可直接下載。",
+made:"Shelleytaiwan 製作"},
+simp:{title:"VCE 中文考古题测验",sub:"VCAA 历届试题 · 听力／阅读／写作",
+tracks:{cfl:"CFL 第一语言",csla:"CSLA 第二语言进阶",csl:"CSL 第二语言"},
+trackFull:{cfl:"Chinese First Language",csla:"Chinese Second Language Advanced",csl:"Chinese Second Language"},
+yearsTitle:"考古题试卷",past:"考古题",total:"总分",marks:"分",timing:"阅读 15 分钟 + 作答 2 小时",
+dlStudent:"下载学生题目卷 PDF",dlAnswers:"下载解答 PDF",teacherOn:"教师模式：开",teacherOff:"教师模式：关",
+chooseOne:"选一题作答",ansEn:"用英文作答",ansZh:"用中文作答",wordReq:"字数要求",
+listening:"听力音档",playedTwice:"考试时播放两次，两次之间有短暂停顿",dlMp3:"下载 mp3",
+noTranscript:"试卷不印听力稿，请直接听音档作答。",gloss:"词语提示",imageNote:"图片说明",credit:"仿作示意图",
+answerTitle:"解答要点（教师模式）",
+teacherBar:"教师模式已开启：橘字为 VCAA 评分报告的 sample answers／答题要点指示，非完整范文。",
+notes:"评分报告提醒",taskInfo:"题型要求",sample:"高分范例（评分报告原文）",criteria:"评分准则",
+answerSrc:"来源：VCAA 评分报告 sample answers，非完整范文",
+official:"官方链接",index:"VCAA 官方索引",examPdf:"官方试卷 PDF",audioZip:"官方音档（zip）",report:"评分报告",
+examDate:"考试日期",
+foot1:"本页试题、音档与解答要点来自 VCAA 官方考古题与评分报告，整理给学生练习用。",
+foot2:"音档为 VCAA 官方 mp3，逐文本播放；解答 PDF 可直接下载。",
+made:"Shelleytaiwan 制作"}
+};
+let S = {track:TRACK, year:(DATA[0]||{}).year||"2025", lang:"trad", teacher:false, fs:1};
+try{ const saved = JSON.parse(localStorage.getItem("vce_chinese_state_"+TRACK)||"null");
+  if(saved) S = Object.assign(S, saved, {track:TRACK}); if(!DATA.some(p=>p.year===S.year)) S.year=DATA[0].year; }catch(e){}
+function save(){ try{ localStorage.setItem("vce_chinese_state_"+TRACK, JSON.stringify(S)); }catch(e){} }
+function T(){ return UI[S.lang]; }
+function paper(){ return DATA.find(p=>p.year===S.year) || DATA[0]; }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+  .replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function bodyHTML(body){
+  return body.split("\n").map(function(ln){
+    ln = ln.trim(); if(!ln) return "";
+    if(ln.startsWith("[") && /copyright|not supplied|Visual stimulus|圖片|图片/i.test(ln))
+      return '<div class="imagenote">'+esc(ln.replace(/^\[|\]$/g,""))+"</div>";
+    return "<p>"+esc(ln)+"</p>";
+  }).join("");
+}
+function imageHTML(img){
+  if(!img) return "";
+  return '<figure class="stim"><img src="'+esc(asset(img.src))+'" alt="'+esc(img.description||"")+'">'
+    +'<figcaption>'+esc(T().credit)+"</figcaption></figure>";
+}
+function answerHTML(q){
+  if(!S.teacher || !q.answer) return "";
+  const a = q.answer; let h = '<div class="answer"><h5>'+esc(T().answerTitle)+"</h5>";
+  if(a.task) h += "<p><strong>"+esc(T().taskInfo)+"：</strong>"+esc(a.task)+"</p>";
+  if(a.points && a.points.length)
+    h += "<ul>"+a.points.map(p=>"<li>"+esc(p)+"</li>").join("")+"</ul>";
+  if(a.notes) h += "<p><strong>"+esc(T().notes)+"：</strong>"+esc(a.notes)+"</p>";
+  if(q.sample) h += "<p><strong>"+esc(T().sample)+"：</strong></p>"
+    + q.sample.split("\n").filter(x=>x.trim()).map(x=>"<p>"+esc(x)+"</p>").join("");
+  h += '<p class="src">'+esc(T().answerSrc)+"</p></div>";
+  return h;
+}
+function textHTML(t){
+  const u = T(); let h = '<div class="textcard"><h4>'+esc(t.label)+"</h4>";
+  if(t.listening){
+    h += "<p>"+esc(u.noTranscript)+"</p>";
+    if(t.audio) h += '<div class="audiobox"><strong>'+esc(u.listening)+" · "+esc(t.label)+"</strong>"
+      + '<audio controls preload="metadata" src="'+esc(asset(t.audio))+'"></audio>'
+      + '<div class="hint">'+esc(u.playedTwice)+' · <a href="'+esc(asset(t.audio))+'" download>'+esc(u.dlMp3)+"</a></div></div>";
+  } else {
+    h += bodyHTML(S.lang==="trad" ? (t.body_trad||t.body_simp||"") : (t.body_simp||t.body_trad||""));
+  }
+  if(t.image) h += imageHTML(t.image);
+  if(t.image_note) h += '<div class="imagenote"><strong>'+esc(u.imageNote)+"：</strong>"+esc(t.image_note)+"</div>";
+  if(t.gloss && t.gloss.length)
+    h += '<div class="gloss"><span>'+esc(u.gloss)+"</span>"
+      + t.gloss.map(g=>"<span>"+esc(g)+"</span>").join("")+"</div>";
+  return h+"</div>";
+}
+function questionHTML(q){
+  const u = T();
+  let h = '<div class="q"><div class="qhead"><span class="ql">'+esc(q.label)+"</span>"
+    + '<span class="qchip">'+q.marks+" "+esc(u.marks)+"</span>"
+    + '<span class="qchip">'+esc(q.answer_lang==="en"?u.ansEn:u.ansZh)+"</span>";
+  if(q.word_count) h += '<span class="qchip">'+esc(u.wordReq)+"："+esc(q.word_count)+"</span>";
+  h += "</div>";
+  const zh = S.lang==="trad" ? q.text_trad : q.text_simp;
+  if(zh) h += '<p class="qtext">'+esc(zh)+"</p>";
+  if(q.text_en) h += '<p class="'+(zh?"qen":"qtext")+'">'+esc(q.text_en)+"</p>";
+  if(q.meta) h += '<p class="meta">'+esc(q.meta)+"</p>";
+  if(q.sub_parts) h += "<ul>"+q.sub_parts.map(p=>"<li>"+esc(p)+"</li>").join("")+"</ul>";
+  if(q.table) h += "<table><tr>"+q.table.columns.map(c=>"<th>"+esc(c)+"</th>").join("")+"</tr>"
+    + q.table.rows.map(r=>"<tr>"+r.map(c=>"<td>"+esc(c)+"</td>").join("")+"</tr>").join("")+"</table>";
+  if(q.image) h += imageHTML(q.image);
+  if(q.image_note) h += '<div class="imagenote"><strong>'+esc(u.imageNote)+"：</strong>"+esc(q.image_note)+"</div>";
+  h += answerHTML(q);
+  return h+"</div>";
+}
+function topHTML(){
+  const u = T();
+  return '<div class="brand"><h1>'+esc(u.title)+" · "+esc(u.tracks[TRACK])+'</h1><div class="sub">'
+    + esc(u.trackFull[TRACK])+" · "+esc(u.sub)+"</div></div>"
+    + '<div class="topright"><div class="seg">'
+    + '<button class="'+(S.lang==="trad"?"on":"")+'" data-act="lang" data-v="trad">繁</button>'
+    + '<button class="'+(S.lang==="simp"?"on":"")+'" data-act="lang" data-v="simp">简</button>'
+    + "</div></div>";
+}
+function sideHTML(){
+  const u = T();
+  return "<h3>"+esc(u.yearsTitle)+"</h3><div class=\"list\">"
+    + DATA.map(p=>'<button class="item'+(p.year===S.year?" on":"")
+        +'" data-act="year" data-v="'+p.year+'"><span class="y">'+p.year+" "+esc(u.past)+'</span><br>'
+        + '<span class="m">'+esc(u.total)+" "+p.total_marks+" "+esc(u.marks)+"</span></button>").join("")
+    + '</div><p class="note">'+esc(u.foot2)+"</p>";
+}
+function panelHTML(){
+  const u = T(), p = paper();
+  const ansPdf = asset("pdf/"+p.track+"-"+p.year+"-answers-"+S.lang+".pdf");
+  let h = '<div class="phead"><div><h2>'+p.year+" · "+esc(u.tracks[p.track])+"</h2>"
+    + '<div class="chips"><span class="chip">'+esc(u.past)+'</span><span class="chip">'+p.year+"</span>"
+    + '<span class="chip">'+esc(u.total)+" "+p.total_marks+" "+esc(u.marks)+"</span>"
+    + '<span class="chip">'+esc(u.timing)+"</span>"
+    + (p.exam_date?'<span class="chip">'+esc(u.examDate)+"："+esc(p.exam_date)+"</span>":"")
+    + "</div></div>"
+    + '<div class="tools">'
+    + '<a class="btn" href="'+esc(p.sources.exam_pdf_url)+'" target="_blank" rel="noopener" download>'+esc(u.dlStudent)+"</a>"
+    + '<a class="btn g" href="'+esc(ansPdf)+'" download>'+esc(u.dlAnswers)+"</a>"
+    + '<button class="btn g'+(S.teacher?" on":"")+'" data-act="teacher" aria-pressed="'+S.teacher+'">'
+    + esc(S.teacher?u.teacherOn:u.teacherOff)+"</button>"
+    + '<button class="btn g" data-act="fs-" aria-label="A-">A−</button>'
+    + '<button class="btn g" data-act="fs+" aria-label="A+">A+</button>'
+    + "</div></div>";
+  if(S.teacher) h += '<div class="teacherbar">'+esc(u.teacherBar)+"</div>";
+  h += '<div class="qs" style="--fs:'+S.fs+'rem">';
+  for(const sec of p.sections){
+    h += '<section class="blk"><h3>'+esc(sec.title)+' <span class="sm">（'+sec.marks+" "+esc(u.marks)
+      + (sec.choose_one?" · "+esc(u.chooseOne):"")+"）</span></h3>";
+    if(sec.instructions) h += '<p class="instr">'+esc(sec.instructions)+"</p>";
+    for(const t of sec.texts) h += textHTML(t);
+    for(const q of sec.questions) h += questionHTML(q);
+    if(S.teacher && sec.criteria && sec.criteria.length)
+      h += '<div class="criteria"><h5>'+esc(u.criteria)+"</h5><ul>"
+        + sec.criteria.map(c=>"<li>"+esc(c)+"</li>").join("")+"</ul></div>";
+    h += "</section>";
+  }
+  h += "</div>";
+  const links = [];
+  if(p.sources.index_url) links.push([u.index,p.sources.index_url]);
+  if(p.sources.exam_pdf_url) links.push([u.examPdf,p.sources.exam_pdf_url]);
+  if(p.sources.audio_url) links.push([u.audioZip,p.sources.audio_url]);
+  if(p.sources.report_url) links.push([u.report,p.sources.report_url]);
+  h += '<footer class="foot"><div><strong>'+esc(u.official)+"（"+p.year+" "+esc(u.tracks[p.track])+"）</strong></div>"
+    + '<div class="links">'+links.map(l=>'<a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+"</a>").join("")+"</div>"
+    + "<div>"+esc(u.foot1)+"</div><div>"+esc(u.foot2)+"</div>"
+    + '<div class="copyright">Shelleytaiwan 製作 · 2027 · 請勿商用</div></footer>';
+  return h;
+}
+function render(){
+  document.documentElement.lang = S.lang==="trad" ? "zh-Hant" : "zh-Hans";
+  document.title = T().title+" · "+T().tracks[TRACK];
+  document.getElementById("top").innerHTML = topHTML();
+  document.getElementById("side").innerHTML = sideHTML();
+  document.getElementById("panel").innerHTML = panelHTML();
+  save();
+}
+if(typeof document !== "undefined" && document.getElementById){
+  document.addEventListener("click", function(ev){
+    const el = ev.target.closest ? ev.target.closest("[data-act]") : null;
+    if(!el) return;
+    const act = el.getAttribute("data-act"), v = el.getAttribute("data-v");
+    if(act==="year"){ S.year=v; }
+    else if(act==="lang"){ S.lang=v; }
+    else if(act==="teacher"){ S.teacher=!S.teacher; }
+    else if(act==="fs-"){ S.fs=Math.max(0.85, Math.round((S.fs-0.1)*100)/100); }
+    else if(act==="fs+"){ S.fs=Math.min(1.6, Math.round((S.fs+0.1)*100)/100); }
+    else return;
+    render();
+    if(act==="year") window.scrollTo(0,0);
+  });
+  render();
+}
+</script>
+</body>
+</html>
